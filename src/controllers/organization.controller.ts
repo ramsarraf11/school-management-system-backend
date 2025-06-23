@@ -14,7 +14,7 @@ import { validationResult } from 'express-validator';
 export const createOrganization = async (req: Request, res: Response): Promise<void> => {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
-    ResponseHandler.failure(req, res, 'Validation failed', 400, new Error(errors.array().map(e => e.msg).join(', '))); 
+    ResponseHandler.failure(req, res, 'Validation failed', 400, new Error(errors.array().map(e => e.msg).join(', ')));
     return;
   }
   try {

@@ -1,6 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
 import RolePermission from '../models/role.permission.model';
 import User from '../models/user.model';
+import Permission from '../models/permission.model';
 
 /**
  * Middleware to enforce permission-based access control.
@@ -11,17 +12,17 @@ export const checkPermission = (requiredPermission: string) => {
         try {
             const userId = req.user?.id; // Assuming `req.user` is populated by authentication middleware
             if (!userId) {
-                return res.status(401).json({ message: 'Unauthorized' });
+                return void res.status(401).json({ message: 'Unauthorized' });
             }
 
             const user = await User.findByPk(userId);
             if (!user) {
-                return res.status(401).json({ message: 'Unauthorized: User not found' });
+                return void res.status(401).json({ message: 'Unauthorized: User not found' });
             }
 
             const rolePermissions = await RolePermission.findAll({
                 where: { roleId: user.roleId },
-                include: ['permission'],
+                include: [{ model: Permission, as: 'permission' }],
             });
 
             const hasPermission = rolePermissions.some(
@@ -29,13 +30,13 @@ export const checkPermission = (requiredPermission: string) => {
             );
 
             if (!hasPermission) {
-                return res.status(403).json({ message: 'Forbidden: You do not have access to this resource' });
+                return void res.status(403).json({ message: 'Forbidden: You do not have access to this resource' });
             }
 
             next(); // User has the required permission, proceed to the next middleware
         } catch (error) {
             console.error('Error in permission middleware:', error);
-            res.status(500).json({ message: 'Internal server error' });
+            void res.status(500).json({ message: 'Internal server error' });
         }
     };
 };

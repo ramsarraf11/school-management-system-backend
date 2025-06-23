@@ -5,22 +5,27 @@ import {
   updateEmployeeService,
   deleteEmployeeService,
   searchEmployeesService,
-  getEmployeeByRoleIdOrName
+  getEmployeeByRoleIdOrName,
 } from '../services/employee.service';
 import { ResponseHandler } from '../utils/response.handler';
 import { Logger } from '../utils/logger';
-import Payroll from '../models/payroll.model';
-import PayrollPayment from '../models/payroll.model';
 
+/**
+ * Create a new employee.
+ */
 export const createEmployee = async (req: Request, res: Response): Promise<void> => {
   try {
     const employee = await createEmployeeService(req.body);
     ResponseHandler.success(req, res, 'Employee created successfully', 201, employee);
   } catch (error) {
-    ResponseHandler.failure(req, res, 'Error creating employee', 500, error instanceof Error ? error : undefined);
+    console.error('Error creating employee:', error);
+    ResponseHandler.failure(req, res, 'An error occurred while creating the employee', 500, error instanceof Error ? error : undefined);
   }
 };
 
+/**
+ * Get an employee by its ID.
+ */
 export const getEmployeeById = async (req: Request, res: Response): Promise<void> => {
   try {
     const employee = await getEmployeeByIdService(Number(req.params.id));
@@ -30,39 +35,53 @@ export const getEmployeeById = async (req: Request, res: Response): Promise<void
     }
     ResponseHandler.success(req, res, 'Employee retrieved successfully', 200, employee);
   } catch (error) {
-    ResponseHandler.failure(req, res, 'Error retrieving employee', 500, error instanceof Error ? error : undefined);
+    console.error('Error retrieving employee:', error);
+    ResponseHandler.failure(req, res, 'An error occurred while retrieving the employee', 500, error instanceof Error ? error : undefined);
   }
 };
 
+/**
+ * Update an employee by its ID.
+ */
 export const updateEmployee = async (req: Request, res: Response): Promise<void> => {
   try {
     const employee = await updateEmployeeService(Number(req.params.id), req.body);
     ResponseHandler.success(req, res, 'Employee updated successfully', 200, employee);
   } catch (error) {
-    ResponseHandler.failure(req, res, 'Error updating employee', 500, error instanceof Error ? error : undefined);
+    console.error('Error updating employee:', error);
+    ResponseHandler.failure(req, res, 'An error occurred while updating the employee', 500, error instanceof Error ? error : undefined);
   }
 };
 
+/**
+ * Delete an employee by its ID.
+ */
 export const deleteEmployee = async (req: Request, res: Response): Promise<void> => {
   try {
     await deleteEmployeeService(Number(req.params.id));
     ResponseHandler.success(req, res, 'Employee deleted successfully', 200);
   } catch (error) {
-    ResponseHandler.failure(req, res, 'Error deleting employee', 500, error instanceof Error ? error : undefined);
+    console.error('Error deleting employee:', error);
+    ResponseHandler.failure(req, res, 'An error occurred while deleting the employee', 500, error instanceof Error ? error : undefined);
   }
 };
 
+/**
+ * Search employees based on query parameters.
+ */
 export const searchEmployees = async (req: Request, res: Response): Promise<void> => {
   try {
     const employees = await searchEmployeesService(req.query);
     ResponseHandler.success(req, res, 'Employees retrieved successfully', 200, employees);
   } catch (error) {
-    ResponseHandler.failure(req, res, 'Error searching employees', 500, error instanceof Error ? error : undefined);
+    console.error('Error searching employees:', error);
+    ResponseHandler.failure(req, res, 'An error occurred while searching employees', 500, error instanceof Error ? error : undefined);
   }
 };
 
-// searchEmployeeByRoleOrName
-
+/**
+ * Get employees by role ID or name.
+ */
 export const getEmployeeByRoleOrName = async (req: Request, res: Response): Promise<void> => {
   try {
     const { roleId, name } = req.query;
@@ -73,39 +92,8 @@ export const getEmployeeByRoleOrName = async (req: Request, res: Response): Prom
 
     const employees = await getEmployeeByRoleIdOrName(roleId, name);
     ResponseHandler.success(req, res, 'Employees retrieved successfully', 200, employees);
-  }
-  catch (error) {
+  } catch (error) {
     Logger.instance().log(error instanceof Error ? error.message : String(error));
-    ResponseHandler.failure(req, res, 'Error updating organization', 500, error instanceof Error ? error : undefined);
+    ResponseHandler.failure(req, res, 'An error occurred while retrieving employees', 500, error instanceof Error ? error : undefined);
   }
-}
-
-// controllers/payroll.controller.ts
-export const createPayroll = async (req: Request, res: Response) => {
-  const payroll = await Payroll.create(req.body); // validate req.body before
-  return res.status(201).json(payroll);
-};
-
-export const getEmployeePayrolls = async (req: Request, res: Response) => {
-  const { id } = req.params;
-  const payrolls = await Payroll.findAll({ where: { employeeId: id } });
-  return res.json(payrolls);
-};
-
-export const collectPayrollPayment = async (req: Request, res: Response): Promise<void> => {
-  const { id } = req.params;
-  const { paymentMode, note, fileUrl } = req.body;
-
-  const payroll = await Payroll.findByPk(id);
-  if (!payroll) {
-    res.status(404).json({ error: 'Payroll not found' });
-    return;
-  }
-
-  await PayrollPayment.create({ payrollId: id, paymentMode, note, fileUrl });
-  payroll.status = 'PAID';
-  await payroll.save();
-
-  res.json({ message: 'Payment collected successfully' });
-  return
 };

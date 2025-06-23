@@ -6,9 +6,12 @@ import {
   updateStudentService,
   deleteStudentService,
 } from '../services/student.service';
-import { handleSuccess, handleFailure } from '../utils/response.util';
+import { ResponseHandler } from '../utils/response.handler';
 
-export const createStudent = async (req: Request, res: Response) => {
+/**
+ * Create a new student.
+ */
+export const createStudent = async (req: Request, res: Response): Promise<void> => {
   try {
     const { ecNumber, admissionNumber, udiseNumber, aadharNumber, panNumber, firstName, lastName, dateOfBirth, email, mobileNumber, class: studentClass, section, rollNumber, gender, religion } = req.body;
     const organizationId = req.user.organizationId; // Extract organizationId from the authenticated user
@@ -32,80 +35,77 @@ export const createStudent = async (req: Request, res: Response) => {
       organizationId,
     });
 
-    handleSuccess(res, 'Student onboarded successfully', student);
+    ResponseHandler.success(req, res, 'Student onboarded successfully', 201, student);
   } catch (error) {
-    if (error instanceof Error) {
-      handleFailure(res, error.message, 400);
-    } else {
-      handleFailure(res, 'An unknown error occurred', 400);
-    }
+    console.error('Error creating student:', error);
+    ResponseHandler.failure(req, res, 'An error occurred while creating the student', 500, error instanceof Error ? error : undefined);
   }
 };
 
-export const getAllStudents = async (req: Request, res: Response) => {
+/**
+ * Get all students.
+ */
+export const getAllStudents = async (req: Request, res: Response): Promise<void> => {
   try {
     const organizationId = req.user.organizationId; // Extract organizationId from the authenticated user
 
     const students = await getAllStudentsService(organizationId);
-    handleSuccess(res, 'Students retrieved successfully', students);
+    ResponseHandler.success(req, res, 'Students retrieved successfully', 200, students);
   } catch (error) {
-    if (error instanceof Error) {
-      handleFailure(res, error.message, 400);
-    } else {
-      handleFailure(res, 'An unknown error occurred', 400);
-    }
+    console.error('Error fetching students:', error);
+    ResponseHandler.failure(req, res, 'An error occurred while fetching students', 500, error instanceof Error ? error : undefined);
   }
 };
 
-export const getStudentById = async (req: Request, res: Response) => {
+/**
+ * Get a student by its ID.
+ */
+export const getStudentById = async (req: Request, res: Response): Promise<void> => {
   try {
     const { id } = req.params;
     const organizationId = req.user.organizationId; // Extract organizationId from the authenticated user
 
     const student = await getStudentByIdService(Number(id), organizationId);
     if (!student) {
-      handleFailure(res, 'Student not found', 404);
+      ResponseHandler.failure(req, res, 'Student not found', 404);
       return;
     }
 
-    handleSuccess(res, 'Student retrieved successfully', student);
+    ResponseHandler.success(req, res, 'Student retrieved successfully', 200, student);
   } catch (error) {
-    if (error instanceof Error) {
-      handleFailure(res, error.message, 400);
-    } else {
-      handleFailure(res, 'An unknown error occurred', 400);
-    }
+    console.error('Error fetching student:', error);
+    ResponseHandler.failure(req, res, 'An error occurred while fetching the student', 500, error instanceof Error ? error : undefined);
   }
 };
 
-export const updateStudent = async (req: Request, res: Response) => {
+/**
+ * Update a student by its ID.
+ */
+export const updateStudent = async (req: Request, res: Response): Promise<void> => {
   try {
     const { id } = req.params;
     const organizationId = req.user.organizationId; // Extract organizationId from the authenticated user
 
     const updatedStudent = await updateStudentService(Number(id), req.body, organizationId);
-    handleSuccess(res, 'Student updated successfully', updatedStudent);
+    ResponseHandler.success(req, res, 'Student updated successfully', 200, updatedStudent);
   } catch (error) {
-    if (error instanceof Error) {
-      handleFailure(res, error.message, 400);
-    } else {
-      handleFailure(res, 'An unknown error occurred', 400);
-    }
+    console.error('Error updating student:', error);
+    ResponseHandler.failure(req, res, 'An error occurred while updating the student', 500, error instanceof Error ? error : undefined);
   }
 };
 
-export const deleteStudent = async (req: Request, res: Response) => {
+/**
+ * Delete a student by its ID.
+ */
+export const deleteStudent = async (req: Request, res: Response): Promise<void> => {
   try {
     const { id } = req.params;
     const organizationId = req.user.organizationId; // Extract organizationId from the authenticated user
 
     await deleteStudentService(Number(id), organizationId);
-    handleSuccess(res, 'Student deleted successfully');
+    ResponseHandler.success(req, res, 'Student deleted successfully', 200);
   } catch (error) {
-    if (error instanceof Error) {
-      handleFailure(res, error.message, 400);
-    } else {
-      handleFailure(res, 'An unknown error occurred', 400);
-    }
+    console.error('Error deleting student:', error);
+    ResponseHandler.failure(req, res, 'An error occurred while deleting the student', 500, error instanceof Error ? error : undefined);
   }
 };

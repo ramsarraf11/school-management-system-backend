@@ -3,9 +3,9 @@ import * as PayrollController from '../controllers/payroll.controller';
 import { validatePayrollPayment } from '../validators/payroll.validators';
 import { validationResultHandler } from '../utils/validation.result.handler';
 
-const router = Router();
+const payrollRoutes = Router();
 
-router.get('/employee/:employeeId', PayrollController.getPayrollList);
-router.patch('/:id/pay', validatePayrollPayment, validationResultHandler, PayrollController.payPayroll);
+payrollRoutes.get('/employee/:employeeId', PayrollController.getPayrollList);
+// payrollRoutes.patch('/:id/pay', validatePayrollPayment, validationResultHandler, PayrollController.payPayroll);
 
-export default router;
+export default payrollRoutes;
