@@ -46,3 +46,41 @@ export const deleteStudent = async (id: number, organizationId: number) => {
   }
   return await student.destroy();
 };
+
+export const getAdmissionReport = async (filters: {
+  startDate: string;
+  endDate: string;
+  class: string;
+  section: string;
+  studentName: string;
+  organizationId: number;
+}) => {
+  const whereClause: any = {
+    organizationId: filters.organizationId,
+  };
+
+  if (filters.startDate && filters.endDate) {
+    whereClause.createdAt = {
+      $gte: new Date(filters.startDate),
+      $lte: new Date(filters.endDate),
+    };
+  }
+
+  if (filters.class) {
+    whereClause.class = filters.class;
+  }
+
+  if (filters.section) {
+    whereClause.section = filters.section;
+  }
+
+  if (filters.studentName) {
+    whereClause.firstName = { $like: `%${filters.studentName}%` };
+  }
+
+  return await Student.findAll({
+    where: whereClause,
+    attributes: ['admissionNumber', 'createdAt', 'firstName', 'lastName', 'class', 'rollNumber', 'totalFee', 'paidFee', 'balanceFee'],
+    order: [['createdAt', 'ASC']],
+  });
+};

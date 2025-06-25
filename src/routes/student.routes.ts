@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { createStudent, getAllStudents, getStudentById, updateStudent, deleteStudent } from '../controllers/student.controller';
+import { createStudent, getAllStudents, getStudentById, updateStudent, deleteStudent, getAdmissionReport } from '../controllers/student.controller';
 import { authenticate } from '../middlewares/auth.middleware';
 import { checkPermission } from '../middlewares/permission.middleware';
 import { validateCreateStudent } from '../validators/student.validators';
@@ -11,5 +11,7 @@ studentRouter.get('/', authenticate, checkPermission('VIEW_STUDENT'), getAllStud
 studentRouter.get('/:id', authenticate, checkPermission('VIEW_STUDENT'), getStudentById);
 studentRouter.put('/:id', authenticate, checkPermission('UPDATE_STUDENT'), updateStudent);
 studentRouter.delete('/:id', authenticate, checkPermission('DELETE_STUDENT'), deleteStudent);
+
+studentRouter.get('/admission-report', authenticate, checkPermission('VIEW_ADMISSION_REPORT'), getAdmissionReport);
 
 export default studentRouter;

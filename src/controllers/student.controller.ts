@@ -5,6 +5,7 @@ import {
   getStudentByIdService,
   updateStudentService,
   deleteStudentService,
+  getAdmissionReportService
 } from '../services/student.service';
 import { ResponseHandler } from '../utils/response.handler';
 
@@ -107,5 +108,27 @@ export const deleteStudent = async (req: Request, res: Response): Promise<void> 
   } catch (error) {
     console.error('Error deleting student:', error);
     ResponseHandler.failure(req, res, 'An error occurred while deleting the student', 500, error instanceof Error ? error : undefined);
+  }
+};
+
+export const getAdmissionReport = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const { startDate, endDate, class: studentClass, section, studentName } = req.query;
+
+    const organizationId = req.user.organizationId; // Extract organizationId from the authenticated user
+
+    const report = await getAdmissionReportService({
+      startDate: startDate as string,
+      endDate: endDate as string,
+      class: studentClass as string,
+      section: section as string,
+      studentName: studentName as string,
+      organizationId,
+    });
+
+    ResponseHandler.success(req, res, 'Admission report fetched successfully', 200, report);
+  } catch (error) {
+    console.error('Error fetching admission report:', error);
+    ResponseHandler.failure(req, res, 'An error occurred while fetching the admission report', 500, error instanceof Error ? error : undefined);
   }
 };
