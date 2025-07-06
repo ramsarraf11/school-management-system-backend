@@ -117,3 +117,20 @@ export const deletePayroll = async (req: Request, res: Response): Promise<void> 
     ResponseHandler.failure(req, res, 'An error occurred while deleting the payroll', 500, error instanceof Error ? error : undefined);
   }
 };
+
+export const getPayrollsByFilters = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const { role, year, month } = req.query;
+
+    const payrolls = await PayrollService.getPayrollsByFiltersService({
+      role: role as string,
+      year: year ? Number(year) : undefined,
+      month: month as string,
+    });
+
+    ResponseHandler.success(req, res, 'Payrolls retrieved successfully', 200, payrolls);
+  } catch (error) {
+    console.error('Error fetching payrolls:', error);
+    ResponseHandler.failure(req, res, 'An error occurred while fetching payrolls', 500, error instanceof Error ? error : undefined);
+  }
+};

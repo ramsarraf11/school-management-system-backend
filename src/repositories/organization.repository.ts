@@ -4,6 +4,8 @@ import User from '../models/user.model';
 import { generateUsername, generatePassword } from '../utils/info.generation';
 import bcrypt from 'bcrypt';
 import { Logger } from '../utils/logger';
+import { sendEmail } from '../utils/email.service';
+import { generateOnboardingEmail } from '../templates/onboarding-email.template';
 
 /**
  * Create a new organization and its admin user.
@@ -33,6 +35,14 @@ export const createOrganization = async (data: Partial<Organization>) => {
     },
       { transaction }
     );
+
+    const emailBody = generateOnboardingEmail(organization.orgName, username, rawPassword);
+    if (data.email) {
+      await sendEmail(data.email, `Welcome to ${organization.orgName}!`, emailBody);
+    } else {
+      throw new Error('Email is required to send onboarding email.');
+    }
+
     await transaction?.commit();
 
     // Return the organization and the raw password (optional, for admin use)

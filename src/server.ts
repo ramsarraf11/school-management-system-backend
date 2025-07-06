@@ -5,7 +5,7 @@ import { app } from './app';
 import { initializeDB } from './config/database';
 import { Logger } from './utils/logger';
 
-const PORT = Number(process.env.PORT) || 4000;
+const PORT = Number(process.env.PORT);
 
 const startServer = async () => {
   try {

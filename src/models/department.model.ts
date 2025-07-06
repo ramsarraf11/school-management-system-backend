@@ -25,7 +25,7 @@ export default class Department extends Model {
     @Column({
         type: DataType.STRING(100),
         allowNull: false,
-        unique: true,
+        // unique: true // ❌ REMOVE this unless absolutely needed
     })
     departmentName!: string;
 
@@ -40,7 +40,7 @@ export default class Department extends Model {
         type: DataType.INTEGER,
         allowNull: false,
     })
-    organizationId!: number; // Foreign key to the Organization model
+    organizationId!: number;
 
     @BelongsTo(() => Organization)
     organization!: Organization;

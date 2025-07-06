@@ -1,3 +1,4 @@
+import Employee from '../models/employee.model';
 import Payroll from '../models/payroll.model';
 
 /**
@@ -40,4 +41,30 @@ export const updatePayroll = async (id: number, data: Partial<Payroll>) => {
  */
 export const deletePayroll = async (id: number) => {
   return await Payroll.destroy({ where: { id } });
+};
+
+export const getPayrollsByFilters = async (filters: {
+  role?: string;
+  year?: number;
+  month?: string;
+}): Promise<Payroll[]> => {
+  const whereClause: any = {};
+
+  if (filters.role) {
+    whereClause.role = filters.role;
+  }
+
+  if (filters.year) {
+    whereClause.year = filters.year;
+  }
+
+  if (filters.month) {
+    whereClause.month = filters.month;
+  }
+
+  return await Payroll.findAll({
+    where: whereClause,
+    include: [{ model: Employee, attributes: ['name', 'mobileNumber', 'designation'] }],
+    order: [['employeeId', 'ASC']],
+  });
 };

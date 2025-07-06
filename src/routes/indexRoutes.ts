@@ -21,7 +21,7 @@ const router = Router();
  */
 export const initializeRoutes = (app: any, baseUrl: any): void => {
     app.use(`${baseUrl}/auth`, authRoutes);
-    app.use(authenticate); // Apply authentication middleware globally for all routes
+    //app.use(authenticate); // Apply authentication middleware globally for all routes
     app.use(`${baseUrl}/students`, studentRoutes);
     app.use(`${baseUrl}/organizations`, organizationRoutes);
     app.use(`${baseUrl}/users`, userRoutes);

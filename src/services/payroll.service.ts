@@ -53,3 +53,11 @@ export const updatePayroll = async (id: number, payrollData: any) => {
 export const deletePayroll = async (id: number) => {
   return await PayrollRepo.deletePayroll(id);
 };
+
+export const getPayrollsByFiltersService = async (filters: {
+  role?: string;
+  year?: number;
+  month?: string;
+}) => {
+  return await PayrollRepo.getPayrollsByFilters(filters);
+};
