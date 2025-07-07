@@ -1,30 +1,37 @@
 import { Router } from 'express';
-import {
-  createStudent,
-  getAllStudents,
-  getStudentById,
-  updateStudent,
-  deleteStudent,
-} from '../controllers/student.controller';
-// import { authenticate } from '../middlewares/auth.middleware';
-import { authorizeSchoolAdmin } from '../middlewares/role.middleware';
+import { createStudent, getAllStudents, getStudentById, updateStudent, deleteStudent, getAdmissionReport, renderStudentIdCardForm, renderCreateStudentForm, renderStudentListPage, renderEditStudentForm } from '../controllers/student.controller';
 import { authenticate } from '../middlewares/auth.middleware';
+import { checkPermission } from '../middlewares/permission.middleware';
+import { validateCreateStudent } from '../validators/student.validators';
+import upload from '../utils/multer';
 
 const studentRouter = Router();
 
-// Create a new student (only School Admins can onboard students)
-studentRouter.post('/', authenticate, authorizeSchoolAdmin, createStudent);
+studentRouter.get('/getAll', renderStudentListPage);
 
-// Get all students for the authorizeSchoolAdmind organization
-studentRouter.get('/', authorizeSchoolAdmin, getAllStudents);
+studentRouter.get('/create', renderCreateStudentForm);
 
-// Get a specific student by ID
-studentRouter.get('/:id', authorizeSchoolAdmin, getStudentById);
+studentRouter.post('/',
+    upload.fields([
+        { name: 'profilePhoto', maxCount: 1 },
+        { name: 'signature', maxCount: 1 },
+        { name: 'uploadFiles', maxCount: 5 },
+    ]), createStudent
+);
 
-// Update a student's details
-studentRouter.put('/:id', authorizeSchoolAdmin, updateStudent);
+studentRouter.get('/:id/edit', renderEditStudentForm);
 
-// Delete a student
-studentRouter.delete('/:id', authorizeSchoolAdmin, deleteStudent);
+
+
+// studentRouter.post('/', authenticate, checkPermission('CREATE_STUDENT'), validateCreateStudent, createStudent);
+studentRouter.get('/searchAll', getAllStudents);
+studentRouter.get('/:id', authenticate, checkPermission('VIEW_STUDENT'), getStudentById);
+// studentRouter.put('/:id/edit', authenticate, checkPermission('UPDATE_STUDENT'), updateStudent);
+studentRouter.put('/:id/edit', updateStudent);
+studentRouter.delete('/:id', authenticate, checkPermission('DELETE_STUDENT'), deleteStudent);
+studentRouter.get('/admission-report', authenticate, checkPermission('VIEW_ADMISSION_REPORT'), getAdmissionReport);
+studentRouter.get('/id-card-form', renderStudentIdCardForm);
+// studentRouter.post('/id-card', authenticate, saveStudentIdCardDetails);
+// studentRouter.post('/id-card-settings', updateSchoolIdCardSettings);
 
 export default studentRouter;

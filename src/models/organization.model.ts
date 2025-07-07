@@ -8,6 +8,7 @@ import {
   UpdatedAt,
 } from 'sequelize-typescript';
 import User from './user.model';
+import Department from './department.model';
 
 @Table({
   tableName: 'organizations',
@@ -24,14 +25,15 @@ export default class Organization extends Model {
   @Column({
     type: DataType.STRING,
     allowNull: false,
+    unique: true,
   })
-  orglName!: string;
+  orgName!: string;
 
   @Column({
     type: DataType.STRING,
     allowNull: false,
   })
-  name!: string;
+  ownerName!: string;
 
   @Column(DataType.STRING)
   address?: string;
@@ -39,7 +41,10 @@ export default class Organization extends Model {
   @Column(DataType.STRING)
   phone?: string;
 
-  @Column(DataType.STRING)
+  @Column({
+    type: DataType.STRING,
+    unique: true,
+  })
   email?: string;
 
   @Column(DataType.STRING)
@@ -84,4 +89,13 @@ export default class Organization extends Model {
 
   @HasMany(() => User)
   users!: User[];
+
+  @HasMany(() => Department)
+  departments!: Department[];
+
+  @CreatedAt
+  createdAt?: Date;
+
+  @UpdatedAt
+  updatedAt?: Date;
 }

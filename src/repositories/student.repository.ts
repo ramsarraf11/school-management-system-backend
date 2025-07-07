@@ -1,4 +1,6 @@
 import Student from '../models/student.model';
+import { Op } from 'sequelize';
+
 
 interface CreateStudentInput {
   ecNumber: string;
@@ -45,4 +47,58 @@ export const deleteStudent = async (id: number, organizationId: number) => {
     throw new Error('Student not found');
   }
   return await student.destroy();
+};
+
+export const getAdmissionReport = async (filters: {
+  startDate?: string;
+  endDate?: string;
+  class?: string;
+  section?: string;
+  studentName?: string;
+  organizationId: number;
+}) => {
+  try {
+    const whereClause: any = {
+      organizationId: filters.organizationId,
+    };
+
+    if (filters.startDate && filters.endDate) {
+      whereClause.createdAt = {
+        [Op.gte]: new Date(filters.startDate),
+        [Op.lte]: new Date(filters.endDate),
+      };
+    }
+
+    if (filters.class) {
+      whereClause.class = filters.class;
+    }
+
+    if (filters.section) {
+      whereClause.section = filters.section;
+    }
+
+    if (filters.studentName) {
+      whereClause[Op.or] = [
+        { firstName: { [Op.like]: `%${filters.studentName}%` } },
+        { lastName: { [Op.like]: `%${filters.studentName}%` } },
+      ];
+    }
+
+    return await Student.findAll({
+      where: whereClause,
+      attributes: [
+        'admissionNumber',
+        'createdAt',
+        'firstName',
+        'lastName',
+        'class',
+        'rollNumber',
+        // Include fee columns when available
+      ],
+      order: [['createdAt', 'ASC']],
+    });
+  } catch (error: any) {
+    console.error('[ERROR] getAdmissionReport failed:', error?.message || error);
+    throw new Error('Failed to fetch admission report');
+  }
 };

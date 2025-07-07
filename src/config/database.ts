@@ -3,6 +3,7 @@ import dotenv from 'dotenv';
 import path from 'path';
 import mysql from 'mysql2/promise';
 import { SequelizeStorage, Umzug } from 'umzug';
+import { Logger } from '../utils/logger';
 
 dotenv.config();
 
@@ -11,24 +12,6 @@ const DB_PORT = Number(process.env.DB_PORT);
 const DB_USER = process.env.DB_USER;
 const DB_PASSWORD = process.env.DB_PASSWORD;
 const DB_NAME = process.env.DB_NAME;
-
-const createDatabaseIfNotExists = async (): Promise<void> => {
-  try {
-    const connection = await mysql.createConnection({
-      host: DB_HOST,
-      port: DB_PORT,
-      user: DB_USER,
-      password: DB_PASSWORD,
-    });
-
-    await connection.query(`CREATE DATABASE IF NOT EXISTS \`${DB_NAME}\`;`);
-    console.log(`Database "${DB_NAME}" is ready.`);
-    // await connection.end();
-  } catch (error) {
-    console.error('Error creating database:', error);
-    process.exit(1);
-  }
-};
 
 const sequelize = new Sequelize({
   dialect: 'mysql',
@@ -41,6 +24,24 @@ const sequelize = new Sequelize({
   logging: false,
 });
 
+const createDatabaseIfNotExists = async (): Promise<void> => {
+  try {
+    const connection = await mysql.createConnection({
+      host: DB_HOST,
+      port: DB_PORT,
+      user: DB_USER,
+      password: DB_PASSWORD,
+    });
+
+    await connection.query(`CREATE DATABASE IF NOT EXISTS \`${DB_NAME}\`;`);
+    Logger.instance().log(`Database "${DB_NAME}" is ready.`);
+    await connection.end();
+  } catch (error) {
+    console.error('Error creating database:', error);
+    process.exit(1);
+  }
+};
+
 // Function to run seeders
 const runSeeders = async (): Promise<void> => {
 
@@ -51,9 +52,9 @@ const runSeeders = async (): Promise<void> => {
       storage: new SequelizeStorage({ sequelize, tableName: 'SequelizeSeeders' }),
       logger: console,
     });
-  
+
     await seeder.up();
-    console.log('Seeders executed successfully.');
+    Logger.instance().log('Seeders executed successfully.');
   } catch (error) {
     console.error('Error running seeders:', error);
     process.exit(1);
@@ -65,14 +66,14 @@ export const initializeDB = async (): Promise<void> => {
     await createDatabaseIfNotExists();
 
     await sequelize.authenticate();
-    console.log('Database connection has been established successfully.');
+    Logger.instance().log('Database connection has been established successfully.');
 
     await sequelize.sync({ alter: true });
-    console.log('All models were synchronized successfully.');
+    Logger.instance().log('All models were synchronized successfully.');
 
     await runSeeders();
   } catch (error) {
-    console.error('Unable to initialize the database:', error);
+    Logger.instance().log(`Unable to initialize the database: ${error}`);
     process.exit(1);
   }
 };
