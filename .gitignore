@@ -1,5 +1,4 @@
 node_modules
 .env
-src/seeders
 dist
 .env.ec2
