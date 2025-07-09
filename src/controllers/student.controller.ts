@@ -17,11 +17,12 @@ import Organization from '../models/organization.model';
 export const createStudent = async (req: Request, res: Response): Promise<void> => {
   try {
 
-    // const profilePhoto = req.files?.['profilePhoto']?.[0]?.path || null;
+    // const profilePhotoUrl = (req.file as any)?.path;
+    const profilePhotoUrl = (req.files as any)?.['profilePhoto']?.[0]?.path;
     // const signature = req.files?.['signature']?.[0]?.path || null;
     // const uploadFiles = req.files?.['uploadFiles']?.map((file: any) => file.path) || [];
 
-    const student = { ...req.body, };
+    const student = { ...req.body, profilePhotoUrl };
     const data = await createStudentService(student);
     res.render('create-student.ejs', {
       success: 'Student onboarded successfully!',
@@ -83,27 +84,53 @@ export const getStudentById = async (req: Request, res: Response): Promise<void>
 /**
  * Update a student by its ID.
  */
-export const updateStudent = async (req: Request, res: Response): Promise<void> => {
+// export const updateStudent = async (req: Request, res: Response): Promise<void> => {
+//   try {
+//     const { id } = req.params;
+//     const updatedStudent = await updateStudentService(Number(id), req.body);
+
+//     // Set flash message
+//     req.flash('success', 'Student updated successfully');
+
+//     // Redirect to the student list page (with schoolEmail for filtering)
+//     //return res.redirect(`/api/v1/students/getAll?schoolEmail=${updatedStudent.email}`);
+//     res.render('create-student.ejs', {
+//       success: 'Student updated successfully!',
+//       error: null,
+//       oldData: {}, // Clear form inputs
+//     });
+//   } catch (error) {
+//     console.error('Error updating student:', error);
+
+//     // Flash error and redirect back to edit page
+//     req.flash('error', 'An error occurred while updating the student');
+//     return res.redirect('back');
+//   }
+// };
+
+export const updateStudent = async (req: Request, res: Response) => {
   try {
-    const { id } = req.params;
-    const updatedStudent = await updateStudentService(Number(id), req.body);
+    const student = await Student.findByPk(req.params.id);
+    if (!student) return res.status(404).send('Student not found');
 
-    // Set flash message
-    req.flash('success', 'Student updated successfully');
+    const files = req.files as Record<string, Express.Multer.File[]>;
 
-    // Redirect to the student list page (with schoolEmail for filtering)
-    //return res.redirect(`/api/v1/students/getAll?schoolEmail=${updatedStudent.email}`);
-    res.render('create-student.ejs', {
-      success: 'Student updated successfully!',
-      error: null,
-      oldData: {}, // Clear form inputs
+    // Use new uploaded files or retain existing
+    const profilePhotoUrl = files?.profilePhoto?.[0]?.path || student.profilePhotoUrl || null;
+    const signatureUrl = files?.signature?.[1]?.path || student.signatureUrl || null;
+    const uploadFilesUrl = files?.uploadFiles?.[2]?.path || student.uploadFilesUrl || null;
+
+    await student.update({
+      ...req.body,
+      profilePhotoUrl,
+      signatureUrl,
+      uploadFilesUrl,
     });
-  } catch (error) {
-    console.error('Error updating student:', error);
 
-    // Flash error and redirect back to edit page
-    req.flash('error', 'An error occurred while updating the student');
-    return res.redirect('back');
+    res.redirect('/api/v1/students');
+  } catch (err) {
+    console.error(err);
+    res.status(500).send('Server Error');
   }
 };
 

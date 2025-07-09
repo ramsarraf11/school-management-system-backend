@@ -3,7 +3,7 @@ import { createStudent, getAllStudents, getStudentById, updateStudent, deleteStu
 import { authenticate } from '../middlewares/auth.middleware';
 import { checkPermission } from '../middlewares/permission.middleware';
 import { validateCreateStudent } from '../validators/student.validators';
-import upload from '../utils/multer';
+import { upload } from '../middlewares/upload.middleware';
 
 const studentRouter = Router();
 
@@ -27,7 +27,15 @@ studentRouter.get('/:id/edit', renderEditStudentForm);
 studentRouter.get('/searchAll', getAllStudents);
 studentRouter.get('/:id', authenticate, checkPermission('VIEW_STUDENT'), getStudentById);
 // studentRouter.put('/:id/edit', authenticate, checkPermission('UPDATE_STUDENT'), updateStudent);
-studentRouter.put('/:id/edit', updateStudent);
+studentRouter.put(
+    '/students/:id/edit',
+    upload.fields([
+        { name: 'profilePhoto', maxCount: 1 },
+        { name: 'signature', maxCount: 1 },
+        { name: 'uploadFiles', maxCount: 1 },
+    ]),
+    updateStudent
+);
 studentRouter.delete('/:id', authenticate, checkPermission('DELETE_STUDENT'), deleteStudent);
 studentRouter.get('/admission-report', authenticate, checkPermission('VIEW_ADMISSION_REPORT'), getAdmissionReport);
 studentRouter.get('/id-card-form', renderStudentIdCardForm);

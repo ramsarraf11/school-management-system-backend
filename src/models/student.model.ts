@@ -12,10 +12,10 @@ import Organization from './organization.model';
   timestamps: true,
 })
 export default class Student extends Model {
-  @Column({ type: DataType.STRING, allowNull: false })
+  @Column({ type: DataType.STRING })
   ecNumber: string;
 
-  @Column({ type: DataType.STRING, allowNull: false, unique: true })
+  @Column({ type: DataType.STRING, unique: true })
   admissionNumber: string;
 
   @Column({ type: DataType.STRING })
@@ -27,31 +27,31 @@ export default class Student extends Model {
   @Column({ type: DataType.STRING })
   panNumber: string;
 
-  @Column({ type: DataType.STRING, allowNull: false })
+  @Column({ type: DataType.STRING })
   firstName: string;
 
-  @Column({ type: DataType.STRING, allowNull: false })
+  @Column({ type: DataType.STRING })
   lastName: string;
 
-  @Column({ type: DataType.DATEONLY, allowNull: false })
+  @Column({ type: DataType.DATEONLY })
   dateOfBirth: Date;
 
-  @Column({ type: DataType.STRING, allowNull: false })
+  @Column({ type: DataType.STRING })
   email: string;
 
   @Column({ type: DataType.STRING })
   mobileNumber: string;
 
-  @Column({ type: DataType.STRING, allowNull: false })
+  @Column({ type: DataType.STRING })
   class: string;
 
-  @Column({ type: DataType.STRING, allowNull: false })
+  @Column({ type: DataType.STRING })
   section: string;
 
-  @Column({ type: DataType.STRING, allowNull: false, unique: true })
+  @Column({ type: DataType.STRING, unique: true })
   rollNumber: string;
 
-  @Column({ type: DataType.STRING, allowNull: false })
+  @Column({ type: DataType.STRING })
   gender: string;
 
   @Column({ type: DataType.STRING })
@@ -96,10 +96,10 @@ export default class Student extends Model {
   @Column({ type: DataType.BOOLEAN })
   belongsToEWS: boolean;
 
-  @Column({ type: DataType.STRING, allowNull: false })
+  @Column({ type: DataType.STRING })
   guardianName: string;
 
-  @Column({ type: DataType.STRING, allowNull: false })
+  @Column({ type: DataType.STRING })
   guardianPhone: string;
 
   @Column({ type: DataType.STRING })
@@ -114,7 +114,7 @@ export default class Student extends Model {
   @Column({ type: DataType.STRING })
   annualIncome: string;
 
-  @Column({ type: DataType.STRING, allowNull: false })
+  @Column({ type: DataType.STRING })
   address: string;
 
   @Column({ type: DataType.STRING })
