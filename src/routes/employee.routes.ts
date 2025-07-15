@@ -12,11 +12,11 @@ import { authorizeSchoolAdmin } from '../middlewares/role.middleware';
 
 const employeeRoutes = Router();
 
-employeeRoutes.post('/', authenticate, authorizeSchoolAdmin, createEmployee);
-employeeRoutes.get('/:id', authenticate, authorizeSchoolAdmin, getEmployeeById);
-employeeRoutes.put('/:id', authenticate, authorizeSchoolAdmin, updateEmployee);
-employeeRoutes.delete('/:id', authenticate, authorizeSchoolAdmin, deleteEmployee);
-employeeRoutes.get('/', authenticate, authorizeSchoolAdmin, searchEmployees);
+employeeRoutes.post('/', authenticate, createEmployee);
+employeeRoutes.get('/:id', authenticate, getEmployeeById);
+employeeRoutes.put('/:id', authenticate, updateEmployee);
+employeeRoutes.delete('/:id', authenticate, deleteEmployee);
+employeeRoutes.get('/', authenticate, searchEmployees);
 
 // search by roleId or name 
 employeeRoutes.get('/search', authenticate, authorizeSchoolAdmin, getEmployeeByRoleOrName);

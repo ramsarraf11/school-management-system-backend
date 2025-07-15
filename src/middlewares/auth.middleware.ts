@@ -31,7 +31,7 @@ export const authenticate = async (req: Request, res: Response, next: NextFuncti
       id: user.id,
       email: user.email,
       organizationId: user.organizationId,
-      roleId: 2
+      roleId: user.roleId
     }
 
     req.user = _user;

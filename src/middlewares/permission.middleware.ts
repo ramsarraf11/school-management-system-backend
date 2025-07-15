@@ -10,7 +10,7 @@ import Permission from '../models/permission.model';
 export const checkPermission = (requiredPermission: string) => {
     return async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const userId = req.user?.id; // Assuming `req.user` is populated by authentication middleware
+            const userId = req.user?.id;
             if (!userId) {
                 return void res.status(401).json({ message: 'Unauthorized' });
             }
@@ -33,7 +33,7 @@ export const checkPermission = (requiredPermission: string) => {
                 return void res.status(403).json({ message: 'Forbidden: You do not have access to this resource' });
             }
 
-            next(); // User has the required permission, proceed to the next middleware
+            next();
         } catch (error) {
             console.error('Error in permission middleware:', error);
             void res.status(500).json({ message: 'Internal server error' });
