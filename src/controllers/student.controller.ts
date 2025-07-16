@@ -24,11 +24,6 @@ export const createStudent = async (req: Request, res: Response): Promise<void> 
 
     const student = { ...req.body, profilePhotoUrl };
     const data = await createStudentService(student);
-    // res.render('create-student.ejs', {
-    //   success: 'Student onboarded successfully!',
-    //   error: null,
-    //   oldData: {}, // Clear form inputs
-    // });
     ResponseHandler.success(req, res, 'Student onboarded successfully', 201, data);
   } catch (error) {
     console.error('Error creating student:', error);

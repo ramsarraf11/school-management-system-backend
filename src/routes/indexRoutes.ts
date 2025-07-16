@@ -11,6 +11,7 @@ import payrollRoutes from './payroll.routes';
 import shiftRoutes from './shift.routes';
 import teacherRoutes from './teacher.routes';
 import { authenticate } from '../middlewares/auth.middleware';
+import feeRoutes from './fee.routes';
 
 const router = Router();
 
@@ -20,18 +21,19 @@ const router = Router();
  * @param baseUrl - Base URL for the API
  */
 export const initializeRoutes = (app: any, baseUrl: any): void => {
-    app.use(`${baseUrl}/auth`, authRoutes);
+    app.use(`/auth`, authRoutes);
     //app.use(authenticate); // Apply authentication middleware globally for all routes
-    app.use(`${baseUrl}/students`, studentRoutes);
-    app.use(`${baseUrl}/organizations`, organizationRoutes);
-    app.use(`${baseUrl}/users`, userRoutes);
-    app.use(`${baseUrl}/employee`, employeeRoutes);
-    app.use(`${baseUrl}/departments`, departmentRoutes);
-    app.use(`${baseUrl}/designations`, designationRoutes);
-    app.use(`${baseUrl}/leaves`, leaveRoutes);
-    app.use(`${baseUrl}/payroll`, payrollRoutes);
-    app.use(`${baseUrl}/shifts`, shiftRoutes);
-    app.use(`${baseUrl}/teachers`, teacherRoutes);
+    app.use(`/students`, studentRoutes);
+    app.use(`/organizations`, organizationRoutes);
+    app.use(`/users`, userRoutes);
+    app.use(`/employee`, employeeRoutes);
+    app.use(`/departments`, departmentRoutes);
+    app.use(`/designations`, designationRoutes);
+    app.use(`/leaves`, leaveRoutes);
+    app.use(`/payroll`, payrollRoutes);
+    app.use(`/shifts`, shiftRoutes);
+    app.use(`/teachers`, teacherRoutes);
+    app.use('/fees', feeRoutes);
 };
 
 export default router;
