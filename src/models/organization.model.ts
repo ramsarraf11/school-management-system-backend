@@ -31,7 +31,7 @@ export default class Organization extends Model {
 
   @Column({
     type: DataType.STRING,
-    allowNull: false,
+    allowNull: true,
   })
   ownerName!: string;
 
@@ -82,7 +82,6 @@ export default class Organization extends Model {
 
   @Column({
     type: DataType.BOOLEAN,
-    allowNull: false,
     defaultValue: false,
   })
   enableGST!: boolean;

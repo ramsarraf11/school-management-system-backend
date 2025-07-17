@@ -4,6 +4,7 @@ import path from 'path';
 import mysql from 'mysql2/promise';
 import { SequelizeStorage, Umzug } from 'umzug';
 import { Logger } from '../utils/logger';
+import { onboard }  from '../scripts/onboard-schools';
 
 dotenv.config();
 
@@ -52,7 +53,6 @@ const runSeeders = async (): Promise<void> => {
       storage: new SequelizeStorage({ sequelize, tableName: 'SequelizeSeeders' }),
       logger: console,
     });
-
     await seeder.up();
     Logger.instance().log('Seeders executed successfully.');
   } catch (error) {

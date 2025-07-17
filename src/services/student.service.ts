@@ -9,6 +9,7 @@ import * as StudentRepo from '../repositories/student.repository';
 import Organization from '../models/organization.model';
 import { ApiError } from '../utils/api.error';
 import Student from '../models/student.model';
+import User from '../models/user.model';
 
 
 interface CreateStudentInput {
@@ -31,25 +32,16 @@ interface CreateStudentInput {
 }
 
 export const createStudentService = async (data: any) => {
-  let organizationId = data.organizationId;
+  let schoolUsername = data.schoolUsername;
 
-  // If no organizationId, try to fetch it using email
-  if (!organizationId) {
-    const adminEmail = data.schoolEmail;
-    if (!adminEmail) {
-      throw new ApiError(400, 'Email is required to determine organization.');
-    }
+  // fetch organizationId from the user table
+  const user = await User.findOne({ where: { username: schoolUsername } });
 
-    const organization = await Organization.findOne({ where: { email: adminEmail } });
-    if (!organization) {
-      throw new ApiError(404, 'No organization found with the provided email.');
-    }
-
-    organizationId = organization.id;
+  if (!user) {
+    throw new ApiError(404, 'User not found');
   }
-
   // Attach organizationId to data
-  data.organizationId = organizationId;
+  data.organizationId = user.organizationId;
 
   // Call repository to create the student
   return await createStudent(data);

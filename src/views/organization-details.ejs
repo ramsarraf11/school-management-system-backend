@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include('partials/head') %>
+        <title>Organization Details</title>
+</head>
+
+<body>
+    <div class="header">
+        <div class="header-title">
+            <svg class="header-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M3 21h18v-2H3v2zm0-4h18v-2H3v2zm0-4h18v-2H3v2zm0-4h18V7H3v2zm0-6v2h18V3H3z" />
+            </svg>
+            Organization Information
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="form-header">
+            <h2>Organization Profile</h2>
+            <p>Manage your school's details and update information</p>
+        </div>
+
+        <div class="form-content">
+            <% if (success) { %>
+                <div class="alert alert-success">
+                    <%= success %>
+                </div>
+                <% } %>
+                    <% if (error) { %>
+                        <div class="alert alert-error">
+                            <%= error %>
+                        </div>
+                        <% } %>
+
+                            <form action="/organization/update" method="POST" enctype="multipart/form-data">
+                                <div class="form-section">
+                                    <div class="section-header">
+                                        <div class="section-title">
+                                            <svg class="section-icon" viewBox="0 0 24 24">
+                                                <path
+                                                    d="M3 21h18v-2H3v2zm0-4h18v-2H3v2zm0-4h18v-2H3v2zm0-4h18V7H3v2zm0-6v2h18V3H3z" />
+                                            </svg>
+                                            Basic Organization Details
+                                        </div>
+                                    </div>
+                                    <div class="section-content">
+                                        <div class="form-grid">
+                                            <div class="form-group">
+                                                <label class="form-label">School Name</label>
+                                                <input type="text" name="name" value="<%= organization.name %>"
+                                                    class="form-input" required>
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="form-label">School Code</label>
+                                                <input type="text" name="code" value="<%= organization.code %>"
+                                                    class="form-input" required>
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="form-label">Email</label>
+                                                <input type="email" name="email" value="<%= organization.email %>"
+                                                    class="form-input">
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="form-label">Phone</label>
+                                                <input type="text" name="phone" value="<%= organization.phone %>"
+                                                    class="form-input">
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="form-label">Address</label>
+                                                <textarea name="address"
+                                                    class="form-textarea"><%= organization.address %></textarea>
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="form-label">School Logo</label>
+                                                <div class="file-upload-area">
+                                                    <input type="file" name="logo" class="file-input" accept="image/*">
+                                                    <div class="file-upload-content">
+                                                        <div class="file-upload-text">Upload Logo</div>
+                                                        <% if (organization.logoUrl) { %>
+                                                            <img src="<%= organization.logoUrl %>" alt="Logo"
+                                                                style="max-width: 100px; margin-top: 10px;">
+                                                            <% } %>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Form Actions -->
+                                <div class="form-actions">
+                                    <button type="submit" class="btn btn-primary">
+                                        Update Organization
+                                    </button>
+                                    <a href="/" class="btn btn-secondary">Cancel</a>
+                                </div>
+                            </form>
+        </div>
+    </div>
+</body>
+
+</html>

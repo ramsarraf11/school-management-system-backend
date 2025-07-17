@@ -5,11 +5,11 @@ import cloudinary from '../config/cloudinary';
 const storage = new CloudinaryStorage({
     cloudinary,
     params: async (req, file) => {
-        const allowedFormats = ['image/jpeg', 'image/png', 'image/webp', 'image/jpg', 'image/gif'];
+        // const allowedFormats = ['image/jpeg', 'image/png', 'image/webp', 'image/jpg', 'image/gif'];
 
-        if (!allowedFormats.includes(file.mimetype)) {
-            throw new Error('Unsupported file format');
-        }
+        // if (!allowedFormats.includes(file.mimetype)) {
+        //     throw new Error('Unsupported file format');
+        // }
 
         return {
             folder: 'students',

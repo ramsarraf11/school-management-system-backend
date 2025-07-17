@@ -4,3 +4,4 @@ node_modules
 dist
 .env.ec2
 uploads
+school.json

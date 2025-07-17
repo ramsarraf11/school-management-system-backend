@@ -4,8 +4,7 @@ import {
   getAllOrganizationsService,
   getOrganizationByIdService,
   updateOrganizationService,
-  deleteOrganizationService,
-  getOrganizationByEmailService
+  deleteOrganizationService
 } from '../services/organization.service';
 import { ResponseHandler } from '../utils/response.handler';
 import { Logger } from '../utils/logger';

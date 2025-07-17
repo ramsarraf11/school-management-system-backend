@@ -10,6 +10,7 @@ import {
 import { ResponseHandler } from '../utils/response.handler';
 import Student from '../models/student.model';
 import Organization from '../models/organization.model';
+import User from '../models/user.model';
 
 /**
  * Create a new student.
@@ -24,10 +25,13 @@ export const createStudent = async (req: Request, res: Response): Promise<void> 
 
     const student = { ...req.body, profilePhotoUrl };
     const data = await createStudentService(student);
-    ResponseHandler.success(req, res, 'Student onboarded successfully', 201, data);
+    req.flash('success', 'Student onboarded successfully');
+    res.redirect('/students/create');
+    // ResponseHandler.success(req, res, 'Student onboarded successfully', 201, data);
   } catch (error) {
     console.error('Error creating student:', error);
-    ResponseHandler.failure(req, res, 'An error occurred while creating the student', 500, error instanceof Error ? error : undefined);
+    req.flash('error', 'Failed Student onboarded');
+    // ResponseHandler.failure(req, res, 'An error occurred while creating the student', 500, error instanceof Error ? error : undefined);
   }
 };
 
@@ -88,7 +92,7 @@ export const getStudentById = async (req: Request, res: Response): Promise<void>
 //     req.flash('success', 'Student updated successfully');
 
 //     // Redirect to the student list page (with schoolEmail for filtering)
-//     //return res.redirect(`/api/v1/students/getAll?schoolEmail=${updatedStudent.email}`);
+//     //return res.redirect(`/students/getAll?schoolEmail=${updatedStudent.email}`);
 //     res.render('create-student.ejs', {
 //       success: 'Student updated successfully!',
 //       error: null,
@@ -122,7 +126,7 @@ export const updateStudent = async (req: Request, res: Response) => {
       uploadFilesUrl,
     });
 
-    res.redirect('/api/v1/students');
+    res.redirect('/students');
   } catch (err) {
     console.error(err);
     res.status(500).send('Server Error');
@@ -224,20 +228,21 @@ export const renderEditStudentForm = async (req: Request, res: Response) => {
 
 export const renderStudentListPage = async (req: Request, res: Response): Promise<void> => {
   try {
-    const schoolEmail = req.query.schoolEmail as string;
+    const username = req.query.username as string;
 
-    if (!schoolEmail) {
-      req.flash('error', 'School email is required');
+    if (!username) {
+      req.flash('error', 'School username is required');
       return res.redirect('/students/create');
     }
 
-    const organization = await Organization.findOne({ where: { email: schoolEmail } });
-    if (!organization) {
-      req.flash('error', 'No school found with that email');
+    const user = await User.findOne({ where: { username: username } });
+    if (!user) {
+      req.flash('error', 'No school found with that username');
       return res.redirect('/students/create');
     }
+    const organization = await Organization.findByPk(user.organizationId);
+    const students = await Student.findAll({ where: { organizationId: user.organizationId } });
 
-    const students = await Student.findAll({ where: { organizationId: organization.id } });
     res.render('student-list', {
       students,
       organization,
