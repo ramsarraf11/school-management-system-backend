@@ -18,9 +18,7 @@ app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 app.use(methodOverride('_method'));
 
-const BASE_URL = process.env.BASE_URL;
 Logger.instance().log('Starting server...');
-Logger.instance().log(`BASE_URL:, ${BASE_URL}`);
 
 app.use(session({
   secret: 'your-secret-key',
@@ -33,11 +31,11 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cors());
 
-app.get(`${BASE_URL}/`, (req: Request, res: Response) => {
+app.get(`/`, (req: Request, res: Response) => {
   res.status(200).json({ status: 'OK', message: 'Server is healthy' });
 });
 
-initializeRoutes(app, BASE_URL);
+initializeRoutes(app);
 
 app.use(globalErrorHandler);
 

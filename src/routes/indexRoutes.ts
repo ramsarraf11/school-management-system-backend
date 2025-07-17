@@ -20,7 +20,7 @@ const router = Router();
  * @param app - Express application instance
  * @param baseUrl - Base URL for the API
  */
-export const initializeRoutes = (app: any, baseUrl: any): void => {
+export const initializeRoutes = (app: any): void => {
     app.use(`/auth`, authRoutes);
     //app.use(authenticate); // Apply authentication middleware globally for all routes
     app.use(`/students`, studentRoutes);
