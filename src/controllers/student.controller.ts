@@ -109,8 +109,6 @@ export const getStudentById = async (req: Request, res: Response): Promise<void>
 
 export const updateStudent = async (req: Request, res: Response) => {
   try {
-    const files = req.files as Record<string, Express.Multer.File[]>;
-
     // Use new uploaded files or retain existing
     const profilePhotoUrl = (req.files as any)?.['profilePhoto']?.[0]?.path;
 
