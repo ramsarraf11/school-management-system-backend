@@ -131,9 +131,8 @@ export const updateStudent = async (req: Request, res: Response) => {
       return res.status(404).send('Failed to update student');
     }
 
-    ResponseHandler.success(req, res, 'Student updated successfully', 200, updatedStudent);
-
-    // res.render('edit-student');
+    // ResponseHandler.success(req, res, 'Student updated successfully', 200, updatedStudent);
+    res.redirect('edit-student');
   } catch (err) {
     console.error(err);
     res.status(500).send('Server Error');
