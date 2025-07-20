@@ -109,24 +109,31 @@ export const getStudentById = async (req: Request, res: Response): Promise<void>
 
 export const updateStudent = async (req: Request, res: Response) => {
   try {
-    const student = await Student.findByPk(req.params.id);
-    if (!student) return res.status(404).send('Student not found');
-
     const files = req.files as Record<string, Express.Multer.File[]>;
 
     // Use new uploaded files or retain existing
-    const profilePhotoUrl = files?.profilePhoto?.[0]?.path || student.profilePhotoUrl || null;
-    const signatureUrl = files?.signature?.[1]?.path || student.signatureUrl || null;
-    const uploadFilesUrl = files?.uploadFiles?.[2]?.path || student.uploadFilesUrl || null;
+    const profilePhotoUrl = (req.files as any)?.['profilePhoto']?.[0]?.path;
 
-    await student.update({
+    const signatureUrl = (req.files as any)?.['signatureUrl']?.[0]?.path;
+    const uploadFilesUrl = (req.files as any)?.['uploadFilesUrl']?.[0]?.path;
+
+    const Id = req.params.id;
+    const data = {
       ...req.body,
       profilePhotoUrl,
       signatureUrl,
       uploadFilesUrl,
-    });
+    } 
 
-    res.redirect('/students');
+    const updatedStudent = await updateStudentService(Id, data);
+
+    if (!updatedStudent) {
+      return res.status(404).send('Failed to update student');
+    }
+
+    ResponseHandler.success(req, res, 'Student updated successfully', 200, updatedStudent);
+
+    // res.render('edit-student');
   } catch (err) {
     console.error(err);
     res.status(500).send('Server Error');

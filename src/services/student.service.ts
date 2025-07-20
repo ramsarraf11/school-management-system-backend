@@ -55,7 +55,7 @@ export const getStudentByIdService = async (id: number, organizationId: number) 
   return await getStudentById(id, organizationId);
 };
 
-export const updateStudentService = async (id: number, data: Partial<CreateStudentInput>) => {
+export const updateStudentService = async (id: any, data: Partial<CreateStudentInput>) => {
   // Step 1: Fetch student to get organizationId
   const student = await Student.findByPk(id);
 

@@ -41,8 +41,8 @@ studentRouter.get('/searchAll', getAllStudents);
 studentRouter.get('/:id', authenticate, checkPermission('VIEW_STUDENT'), getStudentById);
 
 // API: Update Student
-studentRouter.put(
-  '/students/:id/edit',
+studentRouter.patch(
+  '/:id/edit',
   upload.fields([
     { name: 'profilePhoto', maxCount: 1 },
     { name: 'signature', maxCount: 1 },

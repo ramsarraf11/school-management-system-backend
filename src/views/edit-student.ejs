@@ -389,8 +389,11 @@
     </div>
 
     <div class="form-container">
-      <form method="PUT" enctype="multipart/form-data">
-
+      <form
+        action="/students/<%= student.id %>?_method=PUT"
+        method="POST"
+        enctype="multipart/form-data"
+      >
         <!-- Identity Details Section -->
         <div class="section">
           <div class="section-header">
@@ -439,6 +442,16 @@
 
           <div class="section-content">
             <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">FirstName</label>
+                <input type="text" name="firstName" class="form-input" value="<%= student.firstName %>"
+                  placeholder="Enter FirstName">
+              </div>
+              <div class="form-group">
+                <label class="form-label">LastName</label>
+                <input type="text" name="lastName" class="form-input" value="<%= student.lastName %>"
+                  placeholder="Enter lastName">
+              </div>
               <div class="form-group">
                 <label class="form-label">EC Number</label>
                 <input type="text" name="ecNumber" class="form-input" value="<%= student.ecNumber %>"
@@ -748,7 +761,7 @@
             </svg>
             Save Student Profile
           </button>
-          <a href="/students/create" class="btn btn-secondary">
+          <a href="/students/<%= student.id %>/edit" class="btn btn-secondary">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
               <path d="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z" />
             </svg>
