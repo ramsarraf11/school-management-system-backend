@@ -4,7 +4,6 @@ import path from 'path';
 import mysql from 'mysql2/promise';
 import { SequelizeStorage, Umzug } from 'umzug';
 import { Logger } from '../utils/logger';
-import { onboard }  from '../scripts/onboard-schools';
 
 dotenv.config();
 

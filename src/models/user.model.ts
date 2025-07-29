@@ -15,7 +15,7 @@ export default class User extends Model {
   id!: number;
 
   @Column({
-    type: DataType.STRING(50),
+    type: DataType.STRING(128),
     allowNull: false,
   })
   name!: string;

@@ -4,19 +4,19 @@ import { ResponseHandler } from '../utils/response.handler';
 
 // ====== CREATE STUDENT VALIDATION ======
 export const validateCreateStudent = [
-    body('ecNumber').withMessage('ecNumber is required'),
-    body('admissionNumber').notEmpty().withMessage('admissionNumber is required'),
-    body('firstName').withMessage('firstName is required'),
-    body('lastName').withMessage('lastName is required'),
-    body('dateOfBirth').isISO8601().withMessage('Valid dateOfBirth is required'),
-    body('email').isEmail().withMessage('Valid email is required'),
-    body('class').withMessage('class is required'),
-    body('section').withMessage('section is required'),
-    body('rollNumber').withMessage('rollNumber is required'),
-    body('gender').withMessage('gender is required'),
-    body('guardianName').withMessage('guardianName is required'),
-    body('guardianPhone').withMessage('guardianPhone is required'),
-    body('address').withMessage('address is required'),
+    body('ecNumber').withMessage('ecNumber'),
+    body('admissionNumber').notEmpty().withMessage('admissionNumber'),
+    body('firstName').withMessage('firstName'),
+    body('lastName').withMessage('lastName'),
+    body('dateOfBirth').isISO8601().withMessage('Valid dateOfBirth'),
+    body('email').isEmail().withMessage('Valid email'),
+    body('class').withMessage('class'),
+    body('section').withMessage('section'),
+    body('rollNumber').withMessage('rollNumber'),
+    body('gender').withMessage('gender'),
+    body('guardianName').withMessage('guardianName'),
+    body('guardianPhone').withMessage('guardianPhone'),
+    body('address').withMessage('address'),
 
     // Optional Fields
     body('udiseNumber').optional().isString(),

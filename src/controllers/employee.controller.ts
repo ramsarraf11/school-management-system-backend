@@ -15,7 +15,9 @@ import { Logger } from '../utils/logger';
  */
 export const createEmployee = async (req: Request, res: Response): Promise<void> => {
   try {
-    const employee = await createEmployeeService(req.body);
+    let userId = req.user.id;
+    const empdata = { ...req.body, userId };
+    const employee = await createEmployeeService(empdata);
     ResponseHandler.success(req, res, 'Employee created successfully', 201, employee);
   } catch (error) {
     console.error('Error creating employee:', error);

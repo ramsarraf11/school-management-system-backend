@@ -22,7 +22,9 @@ interface CreateStudentInput {
 }
 
 export const createStudent = async (data: any) => {
-  return await Student.create(data);
+  const createdStudent = await Student.create(data);
+  const fullStudent = await Student.findByPk(createdStudent.id);
+  return fullStudent;
 };
 
 export const getAllStudents = async (organizationId: number) => {

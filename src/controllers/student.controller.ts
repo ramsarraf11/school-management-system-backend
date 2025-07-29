@@ -23,24 +23,13 @@ export const createStudent = async (req: Request, res: Response): Promise<void> 
     // const signature = req.files?.['signature']?.[0]?.path || null;
     // const uploadFiles = req.files?.['uploadFiles']?.map((file: any) => file.path) || [];
 
-    const student = { ...req.body, profilePhotoUrl };
+    const student = { ...req, profilePhotoUrl };
     const data = await createStudentService(student);
-    req.flash('success', 'Student onboarded successfully');
-    res.redirect('/students/create');
-    // ResponseHandler.success(req, res, 'Student onboarded successfully', 201, data);
+    ResponseHandler.success(req, res, 'Student onboarded successfully', 201, data);
   } catch (error) {
     console.error('Error creating student:', error);
-    req.flash('error', 'Failed Student onboarded');
-    // ResponseHandler.failure(req, res, 'An error occurred while creating the student', 500, error instanceof Error ? error : undefined);
-  }
-};
-
-export const renderCreateStudentForm = async (req: Request, res: Response): Promise<void> => {
-  try {
-    res.render('create-student', { success: null, error: null });
-  } catch (error) {
-    console.error('Error rendering Create Student form:', error);
-    res.status(500).send('An error occurred while rendering the form.');
+    // req.flash('error', 'Failed Student onboarded');
+    ResponseHandler.failure(req, res, 'An error occurred while creating the student', 500, error instanceof Error ? error : undefined);
   }
 };
 
@@ -80,33 +69,6 @@ export const getStudentById = async (req: Request, res: Response): Promise<void>
   }
 };
 
-/**
- * Update a student by its ID.
- */
-// export const updateStudent = async (req: Request, res: Response): Promise<void> => {
-//   try {
-//     const { id } = req.params;
-//     const updatedStudent = await updateStudentService(Number(id), req.body);
-
-//     // Set flash message
-//     req.flash('success', 'Student updated successfully');
-
-//     // Redirect to the student list page (with schoolEmail for filtering)
-//     //return res.redirect(`/students/getAll?schoolEmail=${updatedStudent.email}`);
-//     res.render('create-student.ejs', {
-//       success: 'Student updated successfully!',
-//       error: null,
-//       oldData: {}, // Clear form inputs
-//     });
-//   } catch (error) {
-//     console.error('Error updating student:', error);
-
-//     // Flash error and redirect back to edit page
-//     req.flash('error', 'An error occurred while updating the student');
-//     return res.redirect('back');
-//   }
-// };
-
 export const updateStudent = async (req: Request, res: Response) => {
   try {
     // Use new uploaded files or retain existing
@@ -129,8 +91,7 @@ export const updateStudent = async (req: Request, res: Response) => {
       return res.status(404).send('Failed to update student');
     }
 
-    // ResponseHandler.success(req, res, 'Student updated successfully', 200, updatedStudent);
-    res.redirect('edit-student');
+    ResponseHandler.success(req, res, 'Student updated successfully', 200, updatedStudent);
   } catch (err) {
     console.error(err);
     res.status(500).send('Server Error');
@@ -175,30 +136,6 @@ export const getAdmissionReport = async (req: Request, res: Response): Promise<v
   }
 };
 
-export const renderStudentIdCardForm = async (req: Request, res: Response): Promise<void> => {
-  try {
-    res.render('student-id-card'); // Render the EJS template
-  } catch (error) {
-    console.error('Error rendering Student ID Card form:', error);
-    res.status(500).send('An error occurred while rendering the form.');
-  }
-};
-
-export const renderEditStudentForm = async (req: Request, res: Response) => {
-  try {
-    const { id } = req.params;
-    const student = await Student.findByPk(id);
-    if (!student) {
-      req.flash('error', 'Student not found');
-      return res.redirect('/students/getAll'); // or any fallback
-    }
-    res.render('edit-student', { student });
-  } catch (err) {
-    console.error('Failed to load edit form:', err);
-    ResponseHandler.failure(req, res, 'An error occurred while loading the edit form', 500, err instanceof Error ? err : undefined);
-  }
-};
-
 // export const saveStudentIdCardDetails = async (req: Request, res: Response): Promise<void> => {
 //   try {
 //     const studentIdCardData = req.body;
@@ -229,34 +166,3 @@ export const renderEditStudentForm = async (req: Request, res: Response) => {
 //     res.status(500).json({ message: 'An error occurred while updating the settings.' });
 //   }
 // };
-
-export const renderStudentListPage = async (req: Request, res: Response): Promise<void> => {
-  try {
-    const username = req.query.username as string;
-
-    if (!username) {
-      req.flash('error', 'School username is required');
-      return res.redirect('/students/create');
-    }
-
-    const user = await User.findOne({ where: { username: username } });
-    if (!user) {
-      req.flash('error', 'No school found with that username');
-      return res.redirect('/students/create');
-    }
-    const organization = await Organization.findByPk(user.organizationId);
-    const students = await Student.findAll({ where: { organizationId: user.organizationId } });
-
-    res.render('student-list', {
-      students,
-      organization,
-      success: req.flash('success')[0],
-      error: req.flash('error')[0],
-    });
-    // res.render('student-list', {students, organization})
-  } catch (error) {
-    console.error('Error fetching students:', error);
-    req.flash('error', 'Internal server error');
-    res.redirect('/students/create');
-  }
-};

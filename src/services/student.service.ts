@@ -32,10 +32,10 @@ interface CreateStudentInput {
 }
 
 export const createStudentService = async (data: any) => {
-  let schoolUsername = data.schoolUsername;
+  let userId = data.user.id;
 
   // fetch organizationId from the user table
-  const user = await User.findOne({ where: { username: schoolUsername } });
+  const user = await User.findOne({ where: { id: userId } });
 
   if (!user) {
     throw new ApiError(404, 'User not found');
@@ -44,7 +44,8 @@ export const createStudentService = async (data: any) => {
   data.organizationId = user.organizationId;
 
   // Call repository to create the student
-  return await createStudent(data);
+  const student = await createStudent(data);
+  return student
 };
 
 export const getAllStudentsService = async (organizationId: number) => {
