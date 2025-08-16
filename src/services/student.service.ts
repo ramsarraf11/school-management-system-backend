@@ -78,15 +78,9 @@ export const deleteStudentService = async (id: number, organizationId: number) =
   return await deleteStudent(id, organizationId);
 };
 
-export const getAdmissionReportService = async (filters: {
-  startDate: string;
-  endDate: string;
-  class: string;
-  section: string;
-  studentName: string;
-  organizationId: number;
-}) => {
-  return await StudentRepo.getAdmissionReport(filters);
+export const getAdmissionReportService = async (filters: any) => {
+  const data = await StudentRepo.getAdmissionReport(filters);
+  return data;
 };
 
 // export const createStudentIdCardService = async (data: any) => {

@@ -6,7 +6,7 @@
       "request": "launch",
       "name": "Launch via ts-node",
       "runtimeArgs": ["-r", "ts-node/register"],
-      "args": ["${workspaceFolder}/src/server.ts"],
+      "args": ["${workspaceFolder}/src/index.ts"],
       "cwd": "${workspaceFolder}",
       "envFile": "${workspaceFolder}/.env",
       "env": {

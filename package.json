@@ -17,9 +17,9 @@
     "typescript": "^5.8.3"
   },
   "scripts": {
-    "dev": "ts-node src/server.ts",
+    "dev": "ts-node src/index.ts",
     "build": "tsc && cp -r src/views dist/views",
-    "start": "node dist/server.js",
+    "start": "node dist/index.js",
     "migrate": "sequelize-cli db:migrate",
     "migrate:undo": "sequelize-cli db:migrate:undo",
     "seed": "sequelize-cli db:seed:all",
