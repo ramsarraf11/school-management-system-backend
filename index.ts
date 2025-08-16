@@ -1,9 +1,9 @@
 import dotenv from 'dotenv';
 dotenv.config();
 
-import { app } from './app';
-import { initializeDB } from './config/database';
-import { Logger } from './utils/logger';
+import { app } from './src/app';
+import { initializeDB } from './src/config/database';
+import { Logger } from './src/utils/logger';
 
 const PORT = Number(process.env.PORT);
 
