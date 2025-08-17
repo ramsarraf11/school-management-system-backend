@@ -9,12 +9,6 @@ const PORT = Number(process.env.PORT);
 
 const startServer = async () => {
   try {
-    await initializeDB();
-    Logger.instance().log('Database connected successfully!');
-
-    app.listen(PORT, '0.0.0.0', () => {
-      Logger.instance().log(`🚀 Server is running at http://localhost:${PORT}`);
-    });
 
     Logger.instance().log("🔧 App Config ------------------");
     Logger.instance().log(`PORT: ${process.env.PORT}`);
@@ -44,6 +38,13 @@ const startServer = async () => {
     Logger.instance().log(`CLOUDINARY_URL: ${process.env.CLOUDINARY_URL}`);
 
     Logger.instance().log("--------------------------------");
+
+    await initializeDB();
+    Logger.instance().log('Database connected successfully!');
+
+    app.listen(PORT, '0.0.0.0', () => {
+      Logger.instance().log(`🚀 Server is running at http://localhost:${PORT}`);
+    });
 
 
     // Graceful shutdown signals
