@@ -2,8 +2,8 @@
   "compilerOptions": {
     "target": "es2016",
     "module": "commonjs",
-    "rootDir": "./",
-    "outDir": "./dist",
+    "rootDir": ".",
+    "outDir": "dist",
     "typeRoots": ["./types", "./node_modules/@types"],
     "esModuleInterop": true,
     "resolveJsonModule": true,
@@ -14,5 +14,6 @@
     "strictPropertyInitialization": false
 
   },
-  "include": ["src"]
+  "include": ["index.ts", "app.ts", "src/**/*.ts"],
+  "exclude": ["node_modules", "dist"]
 }
