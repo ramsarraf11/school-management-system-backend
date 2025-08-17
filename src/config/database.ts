@@ -13,15 +13,22 @@ const DB_PASSWORD = process.env.DB_PASSWORD;
 const DB_NAME = process.env.DB_NAME;
 
 const sequelize = new Sequelize({
-  dialect: 'postgres',
-  host: DB_HOST,
-  port: DB_PORT,
-  username: DB_USER,
-  password: DB_PASSWORD,
-  database: DB_NAME,
-  models: [path.resolve(__dirname, '../models')],
+  dialect: "postgres",
+  host: process.env.DB_HOST,
+  port: Number(process.env.DB_PORT),
+  username: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+  database: process.env.DB_NAME,
+  models: [path.resolve(__dirname, "../models")],
   logging: false,
+  dialectOptions: {
+    ssl: {
+      require: true,
+      rejectUnauthorized: false, // important for Supabase
+    },
+  },
 });
+
 
 // Function to run seeders
 const runSeeders = async (): Promise<void> => {
