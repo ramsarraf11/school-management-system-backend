@@ -35,6 +35,7 @@ const startServer = async () => {
     Logger.instance().log(`DB_PORT: ${process.env.DB_PORT}`);
     Logger.instance().log(`DB_USER: ${process.env.DB_USER}`);
     Logger.instance().log(`DB_NAME: ${process.env.DB_NAME}`);
+    Logger.instance().log(`DB_PASSWORD: ${process.env.DB_PASSWORD}`);
     Logger.instance().log(`DATABASE_URL: ${process.env.DATABASE_URL}`);
 
     Logger.instance().log("--------------------------------");
