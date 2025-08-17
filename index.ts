@@ -16,6 +16,36 @@ const startServer = async () => {
       Logger.instance().log(`🚀 Server is running at http://localhost:${PORT}`);
     });
 
+    Logger.instance().log("🔧 App Config ------------------");
+    Logger.instance().log(`PORT: ${process.env.PORT}`);
+    Logger.instance().log(`NODE_ENV: ${process.env.NODE_ENV}`);
+
+    Logger.instance().log("\n📧 Email -----------------------");
+    Logger.instance().log(`EMAIL_USER: ${process.env.EMAIL_USER}`);
+
+    Logger.instance().log("\n🗄️ Database -------------------");
+    Logger.instance().log(`DB_HOST: ${process.env.DB_HOST}`);
+    Logger.instance().log(`DB_PORT: ${process.env.DB_PORT}`);
+    Logger.instance().log(`DB_USER: ${process.env.DB_USER}`);
+    Logger.instance().log(`DB_NAME: ${process.env.DB_NAME}`);
+    Logger.instance().log(`DATABASE_URL: ${process.env.DATABASE_URL}`);
+
+    Logger.instance().log("\n🔑 JWT -------------------------");
+    Logger.instance().log(`JWT_SECRET: ${process.env.JWT_SECRET}`);
+    Logger.instance().log(`JWT_EXPIRES_IN: ${process.env.JWT_EXPIRES_IN}`);
+
+    Logger.instance().log("\n📝 Logging ---------------------");
+    Logger.instance().log(`LOG_LEVEL: ${process.env.LOG_LEVEL}`);
+
+    Logger.instance().log("\n☁️ Cloudinary -----------------");
+    Logger.instance().log(`CLOUDINARY_CLOUD_NAME: ${process.env.CLOUDINARY_CLOUD_NAME}`);
+    Logger.instance().log(`CLOUDINARY_API_KEY: ${process.env.CLOUDINARY_API_KEY}`);
+    Logger.instance().log(`CLOUDINARY_API_SECRET: ${process.env.CLOUDINARY_API_SECRET}`);
+    Logger.instance().log(`CLOUDINARY_URL: ${process.env.CLOUDINARY_URL}`);
+
+    Logger.instance().log("--------------------------------");
+
+
     // Graceful shutdown signals
     process.on('SIGINT', () => {
       Logger.instance().log('👋 SIGINT received. Shutting down gracefully...');
