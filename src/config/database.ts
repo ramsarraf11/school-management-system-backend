@@ -11,23 +11,23 @@ const DB_PORT = Number(process.env.DB_PORT);
 const DB_USER = process.env.DB_USER;
 const DB_PASSWORD = process.env.DB_PASSWORD;
 const DB_NAME = process.env.DB_NAME;
+const DB_URL = process.env.DATABASE_URL;
 
-const sequelize = new Sequelize({
+if (!DB_URL) {
+  throw new Error('DATABASE_URL is not defined in the environment variables.');
+}
+
+const sequelize = new Sequelize(DB_URL, {
   dialect: "postgres",
-  host: process.env.DB_HOST,
-  port: Number(process.env.DB_PORT),
-  username: process.env.DB_USER,
-  password: process.env.DB_PASSWORD,
-  database: process.env.DB_NAME,
-  models: [path.resolve(__dirname, "../models")],
   logging: false,
   dialectOptions: {
     ssl: {
       require: true,
-      rejectUnauthorized: false, // important for Supabase
+      rejectUnauthorized: false,
     },
   },
 });
+
 
 
 // Function to run seeders
