@@ -6,11 +6,6 @@ import { Logger } from '../utils/logger';
 
 dotenv.config();
 
-const DB_HOST = process.env.DB_HOST;
-const DB_PORT = Number(process.env.DB_PORT);
-const DB_USER = process.env.DB_USER;
-const DB_PASSWORD = process.env.DB_PASSWORD;
-const DB_NAME = process.env.DB_NAME;
 const DB_URL = process.env.DATABASE_URL;
 
 if (!DB_URL) {
@@ -25,10 +20,9 @@ const sequelize = new Sequelize(DB_URL, {
       require: true,
       rejectUnauthorized: false,
     },
+    family: 4, // 👈 force IPv4 instead of IPv6
   },
 });
-
-
 
 // Function to run seeders
 const runSeeders = async (): Promise<void> => {
