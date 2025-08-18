@@ -20,9 +20,12 @@ const sequelize = new Sequelize(DB_URL, {
       require: true,
       rejectUnauthorized: false,
     },
-    family: 4, // 👈 force IPv4 instead of IPv6
+    family: 4, // 👈 ensure IPv4 is used
   },
+  host: "db.pwhnfecxepmnptfqcvhh.supabase.co", // 👈 explicitly set host
+  port: 5432,
 });
+
 
 // Function to run seeders
 const runSeeders = async (): Promise<void> => {
