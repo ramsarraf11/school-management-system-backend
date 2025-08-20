@@ -1,7 +1,6 @@
 import { Sequelize } from 'sequelize-typescript';
 import dotenv from 'dotenv';
 import path from 'path';
-import mysql from 'mysql2/promise';
 import { SequelizeStorage, Umzug } from 'umzug';
 import { Logger } from '../utils/logger';
 
@@ -14,7 +13,7 @@ const DB_PASSWORD = process.env.DB_PASSWORD;
 const DB_NAME = process.env.DB_NAME;
 
 const sequelize = new Sequelize({
-  dialect: 'mysql',
+  dialect: 'postgres',
   host: DB_HOST,
   port: DB_PORT,
   username: DB_USER,
@@ -22,29 +21,16 @@ const sequelize = new Sequelize({
   database: DB_NAME,
   models: [path.resolve(__dirname, '../models')],
   logging: false,
+  dialectOptions: {
+    ssl: {
+      require: true,
+      rejectUnauthorized: false, // important for Neon SSL
+    },
+  },
 });
-
-const createDatabaseIfNotExists = async (): Promise<void> => {
-  try {
-    const connection = await mysql.createConnection({
-      host: DB_HOST,
-      port: DB_PORT,
-      user: DB_USER,
-      password: DB_PASSWORD,
-    });
-
-    await connection.query(`CREATE DATABASE IF NOT EXISTS \`${DB_NAME}\`;`);
-    Logger.instance().log(`Database "${DB_NAME}" is ready.`);
-    await connection.end();
-  } catch (error) {
-    console.error('Error creating database:', error);
-    process.exit(1);
-  }
-};
 
 // Function to run seeders
 const runSeeders = async (): Promise<void> => {
-
   try {
     const seeder = new Umzug({
       migrations: { glob: 'src/seeders/*.js' },
@@ -62,8 +48,6 @@ const runSeeders = async (): Promise<void> => {
 
 export const initializeDB = async (): Promise<void> => {
   try {
-    await createDatabaseIfNotExists();
-
     await sequelize.authenticate();
     Logger.instance().log('Database connection has been established successfully.');
 
