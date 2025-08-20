@@ -85,7 +85,7 @@ export const updateStudent = async (req: Request, res: Response) => {
       profilePhotoUrl,
       signatureUrl,
       uploadFilesUrl,
-    } 
+    }
 
     const updatedStudent = await updateStudentService(Id, data);
 
@@ -118,19 +118,8 @@ export const deleteStudent = async (req: Request, res: Response): Promise<void> 
 
 export const getAdmissionReport = async (req: Request, res: Response): Promise<void> => {
   try {
-    
-    const { startDate, endDate, class: studentClass, section, studentName } = req.query;
 
-    const organizationId = req.user.organizationId; // Extract organizationId from the authenticated user
-
-    const report = await getAdmissionReportService({
-      startDate: startDate as string,
-      endDate: endDate as string,
-      class: studentClass as string,
-      section: section as string,
-      studentName: studentName as string,
-      organizationId,
-    });
+    const report = 3;
 
     ResponseHandler.success(req, res, 'Admission report fetched successfully', 200, report);
   } catch (error) {
