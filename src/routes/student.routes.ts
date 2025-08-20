@@ -15,6 +15,6 @@ studentRouter.get('/searchAll', authenticate, getAllStudents);
 studentRouter.post('/', authenticate, upload.fields([{ name: 'profilePhoto', maxCount: 1 }, { name: 'signature', maxCount: 1 }, { name: 'uploadFiles', maxCount: 5 }]), createStudent);
 studentRouter.patch('/:id/edit', authenticate, upload.fields([{ name: 'profilePhoto', maxCount: 1 }, { name: 'signature', maxCount: 1 }, { name: 'uploadFiles', maxCount: 5 }]), updateStudent);
 studentRouter.delete('/:id', authenticate, checkPermission('DELETE_STUDENT'), deleteStudent);
-studentRouter.get('/admission-report', authenticate, getAdmissionReport);
+studentRouter.get('/admission-report', getAdmissionReport);
 
 export default studentRouter;
