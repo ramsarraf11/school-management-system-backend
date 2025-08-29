@@ -30,6 +30,10 @@ module.exports = {
         'VIEW_PAYROLL',
         'COLLECT_PAYMENT',
         'VIEW_ADMISSION_REPORT',
+        'CREATE_CLASS',
+        'VIEW_CLASS',
+        'UPDATE_CLASS',
+        'DELETE_CLASS',
       ],
       'School Admin': [
         'CREATE_STUDENT',
@@ -37,6 +41,10 @@ module.exports = {
         'UPDATE_STUDENT',
         'DELETE_STUDENT',
         'VIEW_ADMISSION_REPORT',
+        'CREATE_CLASS',
+        'VIEW_CLASS',
+        'UPDATE_CLASS',
+        'DELETE_CLASS',
       ],
       'Teacher': [
         'CREATE_STUDENT',
@@ -44,6 +52,7 @@ module.exports = {
         'UPDATE_STUDENT',
         'SEARCH_EMPLOYEE',
         'VIEW_PAYROLL',
+        'VIEW_CLASS',
       ],
     };
 
