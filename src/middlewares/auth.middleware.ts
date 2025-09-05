@@ -6,6 +6,7 @@ import { getUserById } from "../repositories/user.repository";
 
 export const authenticate = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
+    // console.log("AUTH HEADER:", req.headers.authorization);
     const authHeader = req.headers.authorization;
 
     if (!authHeader || !authHeader.startsWith("Bearer ")) {
