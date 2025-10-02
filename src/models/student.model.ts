@@ -4,11 +4,13 @@ import {
   Column,
   DataType,
   ForeignKey,
-} from 'sequelize-typescript';
-import Organization from './organization.model';
+  BelongsTo,
+} from "sequelize-typescript";
+import Organization from "./organization.model";
+import Class from "./class.model";
 
 @Table({
-  tableName: 'students',
+  tableName: "students",
   timestamps: true,
 })
 export default class Student extends Model {
@@ -45,8 +47,20 @@ export default class Student extends Model {
   @Column({ type: DataType.STRING })
   class: string;
 
-  @Column({ type: DataType.STRING })
-  section: string;
+  // new relation with Class model
+  @ForeignKey(() => Class)
+  @Column({ type: DataType.INTEGER })
+  classId: number;
+
+  @BelongsTo(() => Class)
+  classModel: Class;
+
+  @Column({ type: DataType.STRING, allowNull: true })
+  section?: string;
+
+  // snapshot of class fee at admission time
+  @Column({ type: DataType.FLOAT })
+  classFee: number;
 
   @Column({ type: DataType.STRING, unique: true })
   rollNumber: string;
