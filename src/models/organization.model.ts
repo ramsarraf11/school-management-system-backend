@@ -6,12 +6,14 @@ import {
   HasMany,
   CreatedAt,
   UpdatedAt,
-} from 'sequelize-typescript';
-import User from './user.model';
-import Department from './department.model';
+} from "sequelize-typescript";
+import User from "./user.model";
+import Department from "./department.model";
+import Employee from "./employee.model";
+import Designation from "./designation.model";
 
 @Table({
-  tableName: 'organizations',
+  tableName: "organizations",
   timestamps: true,
 })
 export default class Organization extends Model {
@@ -20,81 +22,103 @@ export default class Organization extends Model {
     autoIncrement: true,
     primaryKey: true,
   })
-  id!: number;
+  Id!: number;
 
   @Column({
     type: DataType.STRING,
     allowNull: false,
-    unique: true,
+    defaultValue: "sample organization",
   })
-  orgName!: string;
+  OrganizationName!: string;
+
+  @Column({
+    type: DataType.TEXT,
+    allowNull: false,
+    defaultValue: "Unknown",
+  })
+  Address!: string;
 
   @Column({
     type: DataType.STRING,
-    allowNull: true,
+    allowNull: false,
+    defaultValue: "Unknown",
   })
-  ownerName!: string;
+  City!: string;
 
-  @Column(DataType.STRING)
-  address?: string;
+  @Column({
+    type: DataType.STRING,
+    allowNull: false,
+    defaultValue: "Unknown",
+  })
+  State!: string;
 
-  @Column(DataType.STRING)
-  phone?: string;
+  @Column({
+    type: DataType.STRING,
+    allowNull: false,
+    defaultValue: "India",
+  })
+  Country!: string;
+
+  @Column({
+    type: DataType.STRING(10),
+    allowNull: false,
+    defaultValue: "000000",
+  })
+  Pincode!: string;
+
+   @Column({
+    type: DataType.STRING,
+    unique: true,
+    allowNull: false,
+  })
+  Phone!: string;
 
   @Column({
     type: DataType.STRING,
     unique: true,
+    allowNull: false,
   })
-  email?: string;
+  Email!: string;
 
-  @Column(DataType.STRING)
-  pinCode?: string;
+  @Column({ 
+    type: DataType.STRING,
+    defaultValue: "currently unavailable",
+  })
+  Website?: string;
 
-  @Column(DataType.STRING)
-  panNo?: string;
+  @Column({ 
+    type: DataType.STRING,
+    defaultValue: "currently unavailable",
+  })
+  LogoUrl?: string;
 
-  @Column(DataType.STRING)
-  taxNo?: string;
-
-  @Column(DataType.DATE)
-  financialYearStart?: Date;
-
-  @Column(DataType.DATE)
-  financialYearEnd?: Date;
-
-  @Column(DataType.STRING)
-  country?: string;
-
-  @Column(DataType.STRING)
-  state?: string;
-
-  @Column(DataType.STRING)
-  bankName?: string;
-
-  @Column(DataType.STRING)
-  accountNumber?: string;
-
-  @Column(DataType.STRING)
-  branchName?: string;
-
-  @Column(DataType.STRING)
-  ifscCode?: string;
+  @Column({
+    type: DataType.STRING(10),
+    defaultValue: "0000",
+  })
+  EstablishedYear?: string;
 
   @Column({
     type: DataType.BOOLEAN,
-    defaultValue: false,
+    defaultValue: true,
   })
-  enableGST!: boolean;
+  IsActive!: boolean;
 
   @HasMany(() => User)
-  users!: User[];
+  Users!: User[];
 
   @HasMany(() => Department)
-  departments!: Department[];
+  Departments!: Department[];
+
+  @HasMany(() => Designation)
+  Designations!: Designation[];
+
+  @HasMany(() => Employee)
+  Employees!: Employee[];
 
   @CreatedAt
-  createdAt?: Date;
+  CreatedAt?: Date;
 
   @UpdatedAt
-  updatedAt?: Date;
+  UpdatedAt?: Date;
 }

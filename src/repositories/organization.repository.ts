@@ -4,8 +4,8 @@ import User from '../models/user.model';
 import { generateUsername, generatePassword } from '../utils/info.generation';
 import bcrypt from 'bcrypt';
 import { Logger } from '../utils/logger';
-import { sendEmail } from '../utils/email.service';
-import { generateOnboardingEmail } from '../templates/onboarding-email.template';
+// import { sendEmail } from '../utils/email.service';
+// import { generateOnboardingEmail } from '../templates/onboarding-email.template';
 
 /**
  * Create a new organization and its admin user.
@@ -14,18 +14,21 @@ import { generateOnboardingEmail } from '../templates/onboarding-email.template'
  */
 export const createOrganization = async (data: Partial<Organization>) => {
   const transaction = await Organization.sequelize?.transaction();
+  const logger = Logger.instance();
+
   try {
 
     const organization = await Organization.create(data, { transaction });
+    logger.log(`Organization created: ${organization.organizationName}`);
 
-    const username = generateUsername(data.orgName || 'organization');
+    const username = generateUsername(data.organizationName || 'organization');
     const rawPassword = generatePassword();
     const hashedPassword = await bcrypt.hash(rawPassword, 10);
 
-    Logger.instance().log(`Credentials for organization ${organization.orgName}: Username: ${username}, Password: ${rawPassword}`);
+    logger.log(`Admin Credentials for organization ${organization.organizationName}: Username: ${username}, Password: ${rawPassword}`);
 
     await User.create({
-      name: data.ownerName,
+      name : data.organizationName+" Admin",
       email: data.email,
       password: hashedPassword,
       username: username,
@@ -35,6 +38,8 @@ export const createOrganization = async (data: Partial<Organization>) => {
     },
       { transaction }
     );
+
+    logger.log(`Admin user created for organization ID: ${organization.id}`);
 
     // const emailBody = generateOnboardingEmail(organization.orgName, username, rawPassword);
     // if (data.email) {
@@ -47,9 +52,9 @@ export const createOrganization = async (data: Partial<Organization>) => {
 
     // Return the organization and the raw password (optional, for admin use)
     return { organization, adminCredentials: { username, password: rawPassword } };
-  } catch (error) {
+  } catch (error : any) {
     await transaction?.rollback();
-    console.error('Error creating organization:', error);
+    logger.error(`Error creating organization: ${error.message}`, 500, error);
     throw error;
   }
 };
@@ -59,6 +64,8 @@ export const createOrganization = async (data: Partial<Organization>) => {
  * @returns A list of all organizations
  */
 export const getAllOrganizations = async () => {
+  const logger = Logger.instance();
+  logger.log(`Fetching all organizations......`);
   return await Organization.findAll({
     include: [User], // Include associated users
   });
@@ -70,6 +77,8 @@ export const getAllOrganizations = async () => {
  * @returns The organization if found
  */
 export const getOrganizationById = async (id: number) => {
+  const logger = Logger.instance();
+  logger.log(`Fetching organization with ID: ${id}`);
   return await Organization.findByPk(id, {
     include: [User], // Include associated users
   });
@@ -82,6 +91,8 @@ export const getOrganizationById = async (id: number) => {
  * @returns The updated organization
  */
 export const updateOrganization = async (id: number, data: Partial<Organization>) => {
+  const logger = Logger.instance();
+  logger.log(`Updating organization with ID: ${id}`);
   const organization = await Organization.findByPk(id);
   if (!organization) {
     throw new Error('Organization not found');
@@ -95,6 +106,8 @@ export const updateOrganization = async (id: number, data: Partial<Organization>
  * @returns The result of the deletion
  */
 export const deleteOrganization = async (id: number) => {
+  const logger = Logger.instance();
+  logger.log(`Deleting organization with ID: ${id}`);
   const organization = await Organization.findByPk(id);
   if (!organization) {
     throw new Error('Organization not found');
@@ -108,6 +121,8 @@ export const deleteOrganization = async (id: number) => {
  * @returns A list of users belonging to the organization
  */
 export const getUsersByOrganization = async (organizationId: number) => {
+  const logger = Logger.instance();
+  logger.log(`Fetching users for organization ID: ${organizationId}`);
   return await User.findAll({
     where: { organizationId },
   });
@@ -115,6 +130,8 @@ export const getUsersByOrganization = async (organizationId: number) => {
 
 // get by email
 export const getOrganizationByEmail = async (email: string) => {
+  const logger = Logger.instance();
+  logger.log(`Fetching organization with email: ${email}`);
   return await Organization.findOne({
     where: { email },
   });

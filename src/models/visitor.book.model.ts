@@ -17,7 +17,7 @@ import {
 export default class VisitorBook extends Model{
 
     @Column ({
-        type: DataType.INTEGER,
+        type: DataType.INTEGER,  
         primaryKey: true,
         autoIncrement: true,
     })
