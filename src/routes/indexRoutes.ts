@@ -13,6 +13,10 @@ import teacherRoutes from './teacher.routes';
 import classRoutes from './class.routes';
 import { authenticate } from '../middlewares/auth.middleware';
 import feeRoutes from './fee.routes';
+import admissionEnquiryRoutes from './admission.enquiry.routes';
+import complaintRoutes from './complaint.routes';
+import phonecallLogtRoutes from './phonecall.log.routes';
+import visitorBookRoutes from './visitor.book.routes';
 
 const router = Router();
 
@@ -36,6 +40,10 @@ export const initializeRoutes = (app: any): void => {
     app.use(`/teachers`, teacherRoutes);
     app.use(`/classes`, classRoutes);
     app.use('/fees', feeRoutes);
+    app.use(`/admission-enquiry`, admissionEnquiryRoutes);
+    app.use('/complaints', complaintRoutes);
+    app.use(`/phonecall-logs`, phonecallLogtRoutes);
+    app.use(`/visitor-book`, visitorBookRoutes);
 };
 
 export default router;

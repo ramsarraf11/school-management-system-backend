@@ -23,9 +23,15 @@ export const createStudent = async (req: Request, res: Response): Promise<void> 
     // const signature = req.files?.['signature']?.[0]?.path || null;
     // const uploadFiles = req.files?.['uploadFiles']?.map((file: any) => file.path) || [];
 
+<<<<<<< HEAD
     let userId = req.user.id;
     const { classId, ...studentData } = req.body;
     const student = { ...studentData, profilePhotoUrl, userId, classId };
+=======
+    // const student = { ...req, profilePhotoUrl };
+    // const student = { ...req.body, profilePhotoUrl };
+    const student = { ...req.body, profilePhotoUrl, user: req.user };
+>>>>>>> Anirudh
     const data = await createStudentService(student);
     ResponseHandler.success(req, res, 'Student onboarded successfully', 201, data);
   } catch (error) {
