@@ -19,27 +19,27 @@ export const createOrganization = async (data: Partial<Organization>) => {
   try {
 
     const organization = await Organization.create(data, { transaction });
-    logger.log(`Organization created: ${organization.organizationName}`);
+    logger.log(`Organization created: ${organization.OrganizationName}`);
 
-    const username = generateUsername(data.organizationName || 'organization');
+    const username = generateUsername(data.OrganizationName || 'organization');
     const rawPassword = generatePassword();
     const hashedPassword = await bcrypt.hash(rawPassword, 10);
 
-    logger.log(`Admin Credentials for organization ${organization.organizationName}: Username: ${username}, Password: ${rawPassword}`);
+    logger.log(`Admin Credentials for organization ${organization.OrganizationName}: Username: ${username}, Password: ${rawPassword}`);
 
     await User.create({
-      name : data.organizationName+" Admin",
-      email: data.email,
+      name : data.OrganizationName+" Admin",
+      email: data.Email,
       password: hashedPassword,
       username: username,
       roleId: 2, // for school admins
       is_active: true,
-      organizationId: organization.id, // Associate the admin with the organization
+      organizationId: organization.Id, // Associate the admin with the organization
     },
       { transaction }
     );
 
-    logger.log(`Admin user created for organization ID: ${organization.id}`);
+    logger.log(`Admin user created for organization ID: ${organization.Id}`);
 
     // const emailBody = generateOnboardingEmail(organization.orgName, username, rawPassword);
     // if (data.email) {
