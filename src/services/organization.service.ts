@@ -10,7 +10,7 @@ import { Logger } from '../utils/logger';
 import { ResponseHandler } from '../utils/response.handler';
   
   export const createOrganizationService = async (data: any) => {
-    const existing = await getOrganizationByEmailService(data.email);
+    const existing = await getOrganizationByEmailService(data.Email);
     if (existing) {
       throw new Error('Organization already exists');
     }

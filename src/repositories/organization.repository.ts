@@ -133,7 +133,7 @@ export const getOrganizationByEmail = async (email: string) => {
   const logger = Logger.instance();
   logger.log(`Fetching organization with email: ${email}`);
   return await Organization.findOne({
-    where: { email },
+    where: { Email : email },
   });
 }
 /**
