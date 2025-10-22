@@ -21,104 +21,119 @@ export default class Organization extends Model {
     type: DataType.INTEGER,
     autoIncrement: true,
     primaryKey: true,
+    field: "Id",
   })
-  Id!: number;
+  id!: number;
 
   @Column({
     type: DataType.STRING,
     allowNull: false,
     defaultValue: "sample organization",
+    field: "OrganizationName",
   })
-  OrganizationName!: string;
+  organizationName!: string;
 
   @Column({
     type: DataType.TEXT,
     allowNull: false,
     defaultValue: "Unknown",
+    field: "Address",
   })
-  Address!: string;
+  address!: string;
 
   @Column({
     type: DataType.STRING,
     allowNull: false,
     defaultValue: "Unknown",
+    field: "City",
   })
-  City!: string;
+  city!: string;
 
   @Column({
     type: DataType.STRING,
     allowNull: false,
     defaultValue: "Unknown",
+    field: "State",
   })
-  State!: string;
+  state!: string;
 
   @Column({
     type: DataType.STRING,
     allowNull: false,
     defaultValue: "India",
+    field: "Country",
   })
-  Country!: string;
+  country!: string;
 
   @Column({
     type: DataType.STRING(10),
     allowNull: false,
     defaultValue: "000000",
+    field: "Pincode",
   })
-  Pincode!: string;
-
-   @Column({
-    type: DataType.STRING,
-    unique: true,
-    allowNull: false,
-  })
-  Phone!: string;
+  pincode!: string;
 
   @Column({
     type: DataType.STRING,
     unique: true,
     allowNull: false,
+    field: "Phone",
   })
-  Email!: string;
+  phone!: string;
 
-  @Column({ 
+  @Column({
+    type: DataType.STRING,
+    unique: true,
+    allowNull: false,
+    field: "Email",
+  })
+  email!: string;
+
+  @Column({
     type: DataType.STRING,
     defaultValue: "currently unavailable",
+    field: "Website",
   })
-  Website?: string;
+  website?: string;
 
-  @Column({ 
+  @Column({
     type: DataType.STRING,
     defaultValue: "currently unavailable",
+    field: "LogoUrl",
   })
-  LogoUrl?: string;
+  logoUrl?: string;
 
   @Column({
     type: DataType.STRING(10),
     defaultValue: "0000",
+    field: "EstablishedYear",
   })
-  EstablishedYear?: string;
+  establishedYear?: string;
 
   @Column({
     type: DataType.BOOLEAN,
     defaultValue: true,
+    field: "IsActive",
   })
-  IsActive!: boolean;
+  isActive!: boolean;
 
   @HasMany(() => User)
-  Users!: User[];
+  users!: User[];
 
   @HasMany(() => Department)
-  Departments!: Department[];
+  departments!: Department[];
 
   @HasMany(() => Designation)
-  Designations!: Designation[];
+  designations!: Designation[];
 
   @HasMany(() => Employee)
-  Employees!: Employee[];
+  employees!: Employee[];
 
   @CreatedAt
-  CreatedAt?: Date;
+  @Column({ field: "CreatedAt" })
+  createdAt?: Date;
 
   @UpdatedAt
-  UpdatedAt?: Date;
+  @Column({ field: "UpdatedAt" })
+  updatedAt?: Date;
 }
