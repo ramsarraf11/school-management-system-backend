@@ -10,10 +10,15 @@ module.exports = {
     }
 
     // Fetch role IDs
+    const systemAdminRole = await Role.findOne({ where: { roleName: 'System Admin' } });
     const adminRole = await Role.findOne({ where: { roleName: 'School Admin' } });
     const userRole = await Role.findOne({ where: { roleName: 'User' } });
 
     // Log a warning if roles are not found, but continue
+    if (!systemAdminRole) {
+      console.warn('Warning: Admin role not found. Skipping admin user creation.');
+    }
+
     if (!adminRole) {
       console.warn('Warning: Admin role not found. Skipping admin user creation.');
     }
@@ -24,7 +29,7 @@ module.exports = {
     // Seed users only if roles are found
     const usersToCreate = [];
 
-    if (adminRole) {
+    if (systemAdminRole) {
       const adminPassword = 'securepassword2'; // Plain password for admin
       const hashedAdminPassword = await bcrypt.hash(adminPassword, 10); // Hash the password
 
@@ -35,7 +40,7 @@ module.exports = {
         email: 'john.doe@example.com',
         password: hashedAdminPassword,
         is_active: true,
-        roleId: adminRole.id,
+        roleId: systemAdminRole.id,
         username: 'johndoe', // Optional: Add username if needed
         createdAt: new Date(),
         updatedAt: new Date(),

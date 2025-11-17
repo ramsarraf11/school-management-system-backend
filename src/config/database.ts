@@ -6,9 +6,46 @@ import { Logger } from '../utils/logger';
 
 dotenv.config();
 
-const DB_URL = process.env.DATABASE_URL;
+const DB_HOST = process.env.DB_HOST;
+const DB_PORT = Number(process.env.DB_PORT);
+const DB_USER = process.env.DB_USER;
+const DB_PASSWORD = process.env.DB_PASSWORD;
+const DB_NAME = process.env.DB_NAME;
 
-<<<<<<< HEAD
+
+// const sequelize = new Sequelize({
+//   dialect: 'postgres',
+//   host: DB_HOST,
+//   port: DB_PORT,
+//   username: DB_USER,
+//   password: DB_PASSWORD,
+//   database: DB_NAME,
+//   models: [path.resolve(__dirname, '../models')],
+
+// if (!DB_URL) {
+//   throw new Error('DATABASE_URL is not defined in the environment variables.');
+// }
+
+// const sequelize = new Sequelize(DB_URL, {
+//   dialect: "postgres",
+//   logging: false,
+//   dialectOptions: {
+//     ssl: {
+//       require: true,
+
+//       rejectUnauthorized: false, // important for Neon SSL
+//     },
+//   },
+// });
+
+//       rejectUnauthorized: false,
+//     },
+//     family: 4, // 👈 ensure IPv4 is used
+//   },
+//   host: "db.pwhnfecxepmnptfqcvhh.supabase.co", // 👈 explicitly set host
+//   port: 5432,
+// });
+
 const sequelize = new Sequelize({
   dialect: 'postgres',
   host: DB_HOST,
@@ -17,35 +54,17 @@ const sequelize = new Sequelize({
   password: DB_PASSWORD,
   database: DB_NAME,
   models: [path.resolve(__dirname, '../models')],
-=======
-if (!DB_URL) {
-  throw new Error('DATABASE_URL is not defined in the environment variables.');
-}
-
-const sequelize = new Sequelize(DB_URL, {
-  dialect: "postgres",
->>>>>>> origin/main
   logging: false,
   dialectOptions: {
     ssl: {
       require: true,
-<<<<<<< HEAD
       rejectUnauthorized: false, // important for Neon SSL
     },
   },
 });
 
-=======
-      rejectUnauthorized: false,
-    },
-    family: 4, // 👈 ensure IPv4 is used
-  },
-  host: "db.pwhnfecxepmnptfqcvhh.supabase.co", // 👈 explicitly set host
-  port: 5432,
-});
 
 
->>>>>>> origin/main
 // Function to run seeders
 const runSeeders = async (): Promise<void> => {
   try {

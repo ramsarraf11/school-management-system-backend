@@ -10,11 +10,12 @@ import {
   searchOrganizations
 } from '../controllers/organization.controller';
 import { authenticate } from '../middlewares/auth.middleware';
+import { authorizeSystemAdmin } from '../middlewares/role.middleware';
 
 const organizationRoutes = Router();
 
 organizationRoutes.post('/', authenticate, createOrganization);
-organizationRoutes.get('/search', authenticate, searchOrganizations);
+organizationRoutes.get('/search', authenticate, authorizeSystemAdmin, searchOrganizations);
 organizationRoutes.get('/email', authenticate, getOrganizationByEmail);
 organizationRoutes.get('/', authenticate, getAllOrganizations);
 organizationRoutes.get('/:id/users', authenticate, getUsersByOrganization);

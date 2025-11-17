@@ -32,7 +32,7 @@
     "cloudinary": "^1.41.3",
     "connect-flash": "^0.1.1",
     "cors": "^2.8.5",
-    "dotenv": "^16.5.0",
+    "dotenv": "^16.6.1",
     "ejs": "^3.1.10",
     "express": "^5.1.0",
     "express-session": "^1.18.1",
@@ -49,10 +49,7 @@
     "nodemailer": "^7.0.3",
     "pg": "^8.16.3",
     "pg-hstore": "^2.3.4",
-<<<<<<< HEAD
-=======
     "postgres": "^3.4.7",
->>>>>>> origin/main
     "reflect-metadata": "^0.2.2",
     "sequelize": "^6.37.7",
     "sequelize-cli": "^6.6.3",
