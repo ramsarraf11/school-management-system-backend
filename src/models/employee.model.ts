@@ -9,12 +9,16 @@ import {
 } from 'sequelize-typescript';
 import Organization from './organization.model';
 import Shift from './shift.model';
+import Department from './department.model';
+import Role from './role.model';
+import Designation from './designation.model';
 
 @Table({
     tableName: 'employees',
     timestamps: true,
 })
 export default class Employee extends Model {
+    //  Primary Key
     @Column({
         type: DataType.INTEGER,
         primaryKey: true,
@@ -22,7 +26,7 @@ export default class Employee extends Model {
     })
     id!: number;
 
-    @Column({ type: DataType.STRING, allowNull: false })
+    @Column({ type: DataType.STRING, allowNull: false, unique: true })
     employeeNumber!: string;
 
     @Column({ type: DataType.STRING, allowNull: false })
@@ -37,14 +41,26 @@ export default class Employee extends Model {
     @Column({ type: DataType.STRING, allowNull: true })
     aadhaar?: string;
 
-    @Column({ type: DataType.STRING, allowNull: false })
-    roleId!: string;
+    @ForeignKey(() => Role)
+    @Column({ type: DataType.INTEGER, allowNull: false })
+    roleId!: number | null;;
 
-    @Column({ type: DataType.STRING, allowNull: false })
-    departmentId!: string;
+    @BelongsTo(() => Role)
+    role!: Role;
 
-    @Column({ type: DataType.STRING, allowNull: false })
-    designationId!: string;
+    @ForeignKey(() => Department)
+    @Column({ type: DataType.INTEGER, allowNull: false })
+    departmentId!: number | null;;
+
+    @BelongsTo(() => Department)
+    department?: Department;
+
+    @ForeignKey(() => Designation)
+    @Column({ type: DataType.INTEGER, allowNull: false })
+    designationId!: number | null;;
+
+    @BelongsTo(() => Designation)
+    designation?: Designation;
 
     @Column({ type: DataType.STRING, allowNull: false })
     gender!: string;
@@ -98,20 +114,12 @@ export default class Employee extends Model {
     @Column({ type: DataType.FLOAT, allowNull: false })
     basicPay!: number;
 
-    @Column({ type: DataType.FLOAT, allowNull: true })
-    ItDeclarationPerYear?: number;
-
-    @Column({ type: DataType.FLOAT, allowNull: false })
-    netAmount!: number;
-
-    @Column({ type: DataType.FLOAT, allowNull: true })
-    allowanceDA?: number;
-
-    @Column({ type: DataType.FLOAT, allowNull: true })
-    allowanceHRA?: number;
-
-    @Column({ type: DataType.FLOAT, allowNull: true })
-    deductionPTax?: number;
+    @Column({
+    type: DataType.ENUM('Active', 'On Leave', 'Resigned', 'Retired'),
+    allowNull: false,
+    defaultValue: 'Active',
+    })
+    status!: 'Active' | 'On Leave' | 'Resigned' | 'Retired';
 
     // Optional organization link
     @ForeignKey(() => Organization)
@@ -123,7 +131,7 @@ export default class Employee extends Model {
 
     @Default(true)
     @Column({ type: DataType.BOOLEAN })
-    is_active!: boolean;
+    isActive!: boolean;
 
     createdAt?: Date;
     updatedAt?: Date;
