@@ -1,6 +1,10 @@
 {
     "debug.allowBreakpointsEverywhere": true,
     "cSpell.words": [
+        "aadhaar",
+        "DATEONLY",
+        "employmenttype",
+        "fkey",
         "Pincode"
     ]
 }
