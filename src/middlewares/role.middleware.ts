@@ -4,7 +4,7 @@ export const authorizeSystemAdmin = (req : Request, res: Response, next:  NextFu
   //allow only system admins
   const roleId = req.user?.roleId;
 
-  if(roleId !==1 ) {
+  if(roleId !== 1 ) {
     return res.status(403).json({
       message : 'Access denied. Only System Admins can perform this action.'
     });

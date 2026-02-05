@@ -7,14 +7,21 @@ import {
   searchEmployees,
   getEmployeeByRoleOrName
 } from '../controllers/employee.controller';
+
+import { validate } from '../middlewares/joi.middleware';
+import { employeeCreateSchema, employeeUpdateSchema } from '../validators/employee.validators';
+
 import { authenticate } from '../middlewares/auth.middleware';
 import { authorizeSchoolAdmin } from '../middlewares/role.middleware';
 
 const employeeRoutes = Router();
 
-employeeRoutes.post('/', authenticate, createEmployee);
+employeeRoutes.post('/', authenticate, validate(employeeCreateSchema), createEmployee);
 employeeRoutes.get('/:id', authenticate, getEmployeeById);
-employeeRoutes.put('/:id', authenticate, updateEmployee);
+
+employeeRoutes.put('/:id', authenticate, validate(employeeUpdateSchema), updateEmployee);
+employeeRoutes.patch('/:id', authenticate, validate(employeeUpdateSchema), updateEmployee);
+
 employeeRoutes.delete('/:id', authenticate, deleteEmployee);
 employeeRoutes.get('/', authenticate, searchEmployees);
 
