@@ -129,6 +129,8 @@ Existing associations (unchanged):
 - `@ForeignKey(() => Organization)`
 - `@ForeignKey(() => Shift)`
 
+---
+
 ## Additional Model Changes
 
 The following models are not present in the develop branch : 
