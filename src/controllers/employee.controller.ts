@@ -75,6 +75,7 @@ export const deleteEmployee = async (req: Request, res: Response): Promise<void>
 export const searchEmployees = async (req: Request, res: Response): Promise<void> => {
   try {
     const employees = await searchEmployeesService(req.query);
+    console.log('req.query:', req.query);
     ResponseHandler.success(req, res, 'Employees retrieved successfully', 200, employees);
   } catch (error) {
     console.error('Error searching employees:', error);
@@ -94,6 +95,7 @@ export const getEmployeeByRoleOrName = async (req: Request, res: Response): Prom
     }
 
     const employees = await getEmployeeByRoleIdOrName(roleId, name);
+    console.log('req.query:', req.query);
     ResponseHandler.success(req, res, 'Employees retrieved successfully', 200, employees);
   } catch (error) {
     Logger.instance().log(error instanceof Error ? error.message : String(error));
