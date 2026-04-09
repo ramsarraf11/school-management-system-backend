@@ -26,6 +26,10 @@ module.exports = {
       { permissionName: 'VIEW_ADMISSION_REPORT' },
       { permissionName: 'VIEW_PAYROLL' },
       { permissionName: 'COLLECT_PAYMENT' },
+      { permissionName: 'CREATE_CLASS' },
+      { permissionName: 'VIEW_CLASS' },
+      { permissionName: 'UPDATE_CLASS' },
+      { permissionName: 'DELETE_CLASS' },
     ];
 
     for (const permission of permissions) {

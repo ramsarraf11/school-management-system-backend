@@ -10,6 +10,7 @@ import leaveRoutes from './leave.routes';
 import payrollRoutes from './payroll.routes';
 import shiftRoutes from './shift.routes';
 import teacherRoutes from './teacher.routes';
+import classRoutes from './class.routes';
 import { authenticate } from '../middlewares/auth.middleware';
 import feeRoutes from './fee.routes';
 
@@ -33,6 +34,7 @@ export const initializeRoutes = (app: any): void => {
     app.use(`/payroll`, payrollRoutes);
     app.use(`/shifts`, shiftRoutes);
     app.use(`/teachers`, teacherRoutes);
+    app.use(`/classes`, classRoutes);
     app.use('/fees', feeRoutes);
 };
 

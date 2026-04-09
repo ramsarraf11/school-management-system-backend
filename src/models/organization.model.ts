@@ -9,6 +9,7 @@ import {
 } from 'sequelize-typescript';
 import User from './user.model';
 import Department from './department.model';
+import Class from './class.model';
 
 @Table({
   tableName: 'organizations',
@@ -91,6 +92,9 @@ export default class Organization extends Model {
 
   @HasMany(() => Department)
   departments!: Department[];
+
+  @HasMany(() => Class)
+  classes!: Class[];
 
   @CreatedAt
   createdAt?: Date;
