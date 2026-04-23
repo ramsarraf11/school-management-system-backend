@@ -2,46 +2,65 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 import { app } from './app';
-import { initializeDB } from './config/database';
+import sequelize, { initializeDB } from './config/database';
 import { Logger } from './utils/logger';
 
-const PORT = Number(process.env.PORT);
+const PORT = parseInt(process.env.PORT as string, 10) || 3000;
+Logger.instance().log('Starting server...');
 
 const startServer = async () => {
   try {
     await initializeDB();
-    Logger.instance().log('Database connected successfully!');
+    Logger.instance().log('Database connected successfully.');
 
-    app.listen(PORT, '0.0.0.0', () => {
+    const server = app.listen(PORT, '0.0.0.0', () => {
       Logger.instance().log(`🚀 Server is running at http://localhost:${PORT}`);
     });
 
-    // Graceful shutdown signals
-    process.on('SIGINT', () => {
-      Logger.instance().log('👋 SIGINT received. Shutting down gracefully...');
-      process.exit(0);
-    });
+    const gracefulShutdown = async (signal: string) => {
+      Logger.instance().log(`\n👋 ${signal} received. Shutting down gracefully...`);
 
-    process.on('exit', code => {
-      Logger.instance().log(`👋 Process exited with code: ${code}`);
-    });
-
-    // Unhandled Promise Rejections
-    process.on('unhandledRejection', (reason, promise) => {
-      Logger.instance().log('⚠️ Unhandled Rejection!');
-      promise.catch(error => {
-        Logger.instance().log(`💥 Rejection reason: ${error?.message}`);
+      // Close HTTP server to stop accepting new connections
+      server.close(async () => {
+        Logger.instance().log('HTTP server closed.');
+        try {
+          // Close database connections safely
+          await sequelize.close();
+          Logger.instance().log('Database connections closed.');
+          process.exit(0);
+        } catch (error) {
+          Logger.instance().log(`❌ Error closing database connections: ${error}`);
+          process.exit(1);
+        }
       });
+
+      // Forcefully shutdown after 10 seconds if graceful shutdown is stalled
+      setTimeout(() => {
+        Logger.instance().log('⚠️ Could not close connections in time, forcefully shutting down.');
+        process.exit(1);
+      }, 10000).unref();
+    };
+
+    // System Signals
+    process.on('SIGINT', () => gracefulShutdown('SIGINT'));
+    process.on('SIGTERM', () => gracefulShutdown('SIGTERM'));
+
+    // 4. Process-Level Error Handlers
+    process.on('unhandledRejection', (reason: any) => {
+      Logger.instance().log(`⚠️ Unhandled Rejection: ${reason?.message || reason}`);
+      // In production, you might want to terminate the process on unhandled promise rejections
     });
 
-    // Uncaught Exceptions
-    process.on('uncaughtException', (error) => {
-      Logger.instance().log('💥 Uncaught Exception!');
-      Logger.instance().log(`❌ ${error.message}`);
+    process.on('uncaughtException', (error: Error) => {
+      Logger.instance().log(`💥 Uncaught Exception: ${error.message}`);
+      Logger.instance().log(error.stack || 'No stack trace provided.');
+      // Application state is compromised; shut down safely
+      gracefulShutdown('uncaughtException');
     });
 
   } catch (error: any) {
     Logger.instance().log(`❌ Failed to start server: ${error.message}`);
+    process.exit(1);
   }
 };
 

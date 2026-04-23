@@ -15,6 +15,7 @@ module.exports = {
       { roleName: 'Accounts', description: 'Handles school finances and fees', createdAt: new Date(), updatedAt: new Date() },
       { roleName: 'Transport', description: 'Manages school transportation', createdAt: new Date(), updatedAt: new Date() },
       { roleName: 'Librarian', description: 'Manages the school library', createdAt: new Date(), updatedAt: new Date() },
+      { roleName: 'Employee', description: 'They are school employees', createdAt: new Date(), updatedAt: new Date() },
       { roleName: 'System Developer', description: 'Responsible for system development and maintenance', createdAt: new Date(), updatedAt: new Date() },
     ]);
   },

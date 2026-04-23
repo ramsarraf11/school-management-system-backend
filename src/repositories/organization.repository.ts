@@ -36,12 +36,12 @@ export const createOrganization = async (data: Partial<Organization>) => {
       { transaction }
     );
 
-    const emailBody = generateOnboardingEmail(organization.orgName, username, rawPassword);
-    if (data.email) {
-      await sendEmail(data.email, `Welcome to ${organization.orgName}!`, emailBody);
-    } else {
-      throw new Error('Email is required to send onboarding email.');
-    }
+    // const emailBody = generateOnboardingEmail(organization.orgName, username, rawPassword);
+    // if (data.email) {
+    //   await sendEmail(data.email, `Welcome to ${organization.orgName}!`, emailBody);
+    // } else {
+    //   throw new Error('Email is required to send onboarding email.');
+    // }
 
     await transaction?.commit();
 
