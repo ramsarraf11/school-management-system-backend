@@ -6,9 +6,12 @@ import {
   HasMany,
   CreatedAt,
   UpdatedAt,
+  ForeignKey,
+  BelongsTo,
 } from 'sequelize-typescript';
 import User from './user.model';
 import RolePermission from './role.permission.model';
+import Organization from './organization.model';
 
 @Table({
   tableName: 'roles',
@@ -41,6 +44,16 @@ export default class Role extends Model {
 
   @HasMany(() => RolePermission)
   rolePermissions!: RolePermission[];
+
+  @ForeignKey(() => Organization)
+  @Column({
+    type: DataType.INTEGER,
+    allowNull: true,
+  })
+  organizationId!: number;
+
+  @BelongsTo(() => Organization)
+  organization!: Organization;
 
   createdAt?: Date;
   updatedAt?: Date;

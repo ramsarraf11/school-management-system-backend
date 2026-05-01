@@ -1,4 +1,5 @@
-import { Table, Model, Column, DataType } from 'sequelize-typescript';
+import { Table, Model, Column, DataType, ForeignKey, BelongsTo } from 'sequelize-typescript';
+import Organization from './organization.model';
 
 @Table({ tableName: 'fee_types', timestamps: true })
 export default class FeeType extends Model {
@@ -13,4 +14,14 @@ export default class FeeType extends Model {
 
   @Column({ type: DataType.ENUM('monthly', 'term', 'annual', 'one-time'), allowNull: false })
   frequency!: 'monthly' | 'term' | 'annual' | 'one-time';
+
+  @ForeignKey(() => Organization)
+  @Column({
+    type: DataType.INTEGER,
+    allowNull: false,
+  })
+  organizationId!: number;
+
+  @BelongsTo(() => Organization)
+  organization!: Organization;
 }

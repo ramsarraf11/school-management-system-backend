@@ -1,5 +1,6 @@
 import { Table, Column, Model, ForeignKey, DataType, BelongsTo } from 'sequelize-typescript';
 import Employee from './employee.model';
+import Organization from './organization.model';
 
 @Table({ tableName: 'payrolls', timestamps: true })
 export default class Payroll extends Model {
@@ -48,4 +49,14 @@ export default class Payroll extends Model {
 
   @Column({ type: DataType.STRING, allowNull: true })
   receiptFileUrl?: string;
+
+  @ForeignKey(() => Organization)
+  @Column({
+    type: DataType.INTEGER,
+    allowNull: false,
+  })
+  organizationId!: number;
+
+  @BelongsTo(() => Organization)
+  organization!: Organization;
 }
