@@ -7,8 +7,10 @@ import { getPayrollsByFilters } from '../controllers/payroll.controller';
 
 const payrollRoutes = Router();
 
+payrollRoutes.get('/dashboard', authenticate, getPayrollsByFilters);
 payrollRoutes.get('/employee/:employeeId', authenticate, PayrollController.getPayrollList);
-// payrollRoutes.patch('/:id/pay', validatePayrollPayment, validationResultHandler, PayrollController.payPayroll);
-payrollRoutes.get('employee/dashboard', authenticate, getPayrollsByFilters);
+payrollRoutes.post('/', authenticate, PayrollController.createPayroll);
+payrollRoutes.get('/:id', authenticate, PayrollController.getPayrollById);
+payrollRoutes.patch('/:id/pay', authenticate, validatePayrollPayment, validationResultHandler, PayrollController.payPayroll);
 
 export default payrollRoutes;

@@ -21,12 +21,12 @@ export const checkPermission = (requiredPermission: string) => {
             }
 
             const rolePermissions = await RolePermission.findAll({
-                where: { roleId: user.roleId },
+                where: { RoleId: user.RoleId },
                 include: [{ model: Permission, as: 'permission' }],
             });
 
             const hasPermission = rolePermissions.some(
-                (rp) => rp.permission.permissionName === requiredPermission
+                (rp) => rp.permission.PermissionName === requiredPermission
             );
 
             if (!hasPermission) {

@@ -25,7 +25,7 @@ export const getLeaveByIdService = async (id: number, organizationId: number) =>
  * Update a leave by its ID.
  */
 export const updateLeaveService = async (id: number, data: any, organizationId: any) => {
-  return await LeaveRepo.updateLeave(id, organizationId);
+  return await LeaveRepo.updateLeave(id, data);
 };
 
 /**

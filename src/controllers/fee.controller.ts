@@ -4,7 +4,9 @@ import {
   getAllFeeTypesService,
   assignFeesToStudentService,
   collectFeeService,
-  getStudentFeeReportService
+  getStudentFeeReportService,
+  getAllPaymentsService,
+  getAllAssignmentsService
 } from '../services/fee.service';
 import { ResponseHandler } from '../utils/response.handler';
 
@@ -14,6 +16,24 @@ export const createFeeType = async (req: Request, res: Response): Promise<void> 
     ResponseHandler.success(req, res, 'Fee type created successfully', 201, feeType);
   } catch (error) {
     ResponseHandler.failure(req, res, 'Failed to create fee type', 500, error as Error);
+  }
+};
+
+export const getAllPayments = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const payments = await getAllPaymentsService(req.user.organizationId);
+    ResponseHandler.success(req, res, 'Payments retrieved successfully', 200, payments);
+  } catch (error) {
+    ResponseHandler.failure(req, res, 'Failed to retrieve payments', 500, error as Error);
+  }
+};
+
+export const getAllAssignments = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const assignments = await getAllAssignmentsService(req.user.organizationId);
+    ResponseHandler.success(req, res, 'Fee assignments retrieved successfully', 200, assignments);
+  } catch (error) {
+    ResponseHandler.failure(req, res, 'Failed to retrieve fee assignments', 500, error as Error);
   }
 };
 
@@ -47,7 +67,7 @@ export const collectFee = async (req: Request, res: Response): Promise<void> => 
 export const getStudentFeeReport = async (req: Request, res: Response): Promise<void> => {
   try {
     const { studentId } = req.params;
-    const report = await getStudentFeeReportService(Number(studentId));
+    const report = await getStudentFeeReportService(String(studentId));
     ResponseHandler.success(req, res, 'Fee report generated successfully', 200, report);
   } catch (error) {
     ResponseHandler.failure(req, res, 'Failed to generate fee report', 500, error as Error);

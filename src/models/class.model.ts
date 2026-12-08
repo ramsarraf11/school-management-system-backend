@@ -5,14 +5,18 @@ import {
     DataType,
     ForeignKey,
     BelongsTo,
+    HasMany,
     CreatedAt,
     UpdatedAt,
 } from 'sequelize-typescript';
 import Organization from './organization.model';
+import Student from './student.model';
 
 @Table({
     tableName: 'classes',
     timestamps: true,
+    createdAt: 'CreatedAt',
+    updatedAt: 'UpdatedAt',
 })
 export default class Class extends Model {
     @Column({
@@ -20,34 +24,37 @@ export default class Class extends Model {
         primaryKey: true,
         autoIncrement: true,
     })
-    id!: number;
+    Id!: number;
 
     @Column({
         type: DataType.STRING(100),
         allowNull: false,
         unique: true, // ✅ keep if each class name must be unique
     })
-    name!: string;
+    Name!: string;
 
     @Column({
         type: DataType.FLOAT,
         allowNull: false,
     })
-    fee!: number;
+    Fee!: number;
 
     @ForeignKey(() => Organization)
     @Column({
         type: DataType.INTEGER,
         allowNull: false,
     })
-    organizationId!: number;
+    OrganizationId!: number;
 
     @BelongsTo(() => Organization)
     organization!: Organization;
 
+    @HasMany(() => Student)
+    students!: Student[];
+
     @CreatedAt
-    createdAt?: Date;
+    CreatedAt?: Date;
 
     @UpdatedAt
-    updatedAt?: Date;
+    UpdatedAt?: Date;
 }

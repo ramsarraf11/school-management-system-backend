@@ -4,4 +4,6 @@ export type DecodedUser = {
   email: string;
   organizationId: number;
   roleId: number;
+  studentId?: string | null;
+  teacherId?: number | null;
 };

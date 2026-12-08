@@ -2,7 +2,7 @@ module.exports = {
     apps: [
       {
         name: "school-management-system-backend",
-        script: "dist/index.ts",
+        script: "dist/index.js",
         instances: "max",
         exec_mode: "cluster",
         env: {

@@ -4,6 +4,7 @@ import {
     Column,
     DataType,
     ForeignKey,
+    BelongsTo,
     CreatedAt,
     UpdatedAt,
   } from 'sequelize-typescript';
@@ -12,6 +13,8 @@ import {
   @Table({
     tableName: 'teachers',
     timestamps: true,
+    createdAt: 'CreatedAt',
+    updatedAt: 'UpdatedAt',
   })
   export default class Teacher extends Model {
     @Column({
@@ -19,43 +22,46 @@ import {
       primaryKey: true,
       autoIncrement: true,
     })
-    id!: number;
+    Id!: number;
   
     @Column({
       type: DataType.STRING(100),
       allowNull: false,
     })
-    name!: string;
+    Name!: string;
   
     @Column({
       type: DataType.STRING(100),
       allowNull: false,
       unique: true,
     })
-    email!: string;
+    Email!: string;
   
     @Column({
       type: DataType.STRING(15),
       allowNull: false,
     })
-    mobileNumber!: string;
+    MobileNumber!: string;
   
     @Column({
       type: DataType.STRING(50),
       allowNull: false,
     })
-    subject!: string;
+    Subject!: string;
   
     @ForeignKey(() => Organization)
     @Column({
       type: DataType.INTEGER,
       allowNull: false,
     })
-    organizationId!: number;
+    OrganizationId!: number;
+
+    @BelongsTo(() => Organization)
+    organization!: Organization;
   
     @CreatedAt
-    createdAt?: Date;
+    CreatedAt?: Date;
   
     @UpdatedAt
-    updatedAt?: Date;
+    UpdatedAt?: Date;
   }

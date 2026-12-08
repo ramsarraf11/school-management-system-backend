@@ -1,51 +1,59 @@
 import { Table, Column, Model, ForeignKey, DataType, BelongsTo } from 'sequelize-typescript';
 import Employee from './employee.model';
 
-@Table({ tableName: 'payrolls', timestamps: true })
+@Table({
+  tableName: 'payrolls',
+  timestamps: true,
+  createdAt: 'CreatedAt',
+  updatedAt: 'UpdatedAt',
+})
 export default class Payroll extends Model {
+  @Column({ type: DataType.INTEGER, primaryKey: true, autoIncrement: true })
+  Id!: number;
+
   @ForeignKey(() => Employee)
   @Column({ type: DataType.INTEGER, allowNull: false })
-  employeeId!: number;
+  EmployeeId!: number;
 
   @BelongsTo(() => Employee)
   employee!: Employee;
 
   @Column({ type: DataType.STRING, allowNull: false })
-  month!: string;
+  Month!: string;
 
   @Column({ type: DataType.FLOAT, allowNull: false })
-  basicSalary!: number;
+  BasicSalary!: number;
 
   @Column({ type: DataType.FLOAT, allowNull: false })
-  grossSalary!: number;
+  GrossSalary!: number;
 
   @Column({ type: DataType.FLOAT, allowNull: false })
-  netSalary!: number;
+  NetSalary!: number;
 
   @Column({ type: DataType.FLOAT, allowNull: false })
-  totalDeduction!: number;
+  TotalDeduction!: number;
 
   @Column({ type: DataType.INTEGER, allowNull: false })
-  workingDays!: number;
+  WorkingDays!: number;
 
   @Column({ type: DataType.INTEGER, allowNull: false })
-  absentDays!: number;
+  AbsentDays!: number;
 
   @Column({ type: DataType.INTEGER, allowNull: false })
-  halfDays!: number;
+  HalfDays!: number;
 
   @Column({ type: DataType.FLOAT, allowNull: false })
-  payableAmount!: number;
+  PayableAmount!: number;
 
   @Column({ type: DataType.ENUM('DUE', 'PAID'), defaultValue: 'DUE' })
-  status!: 'DUE' | 'PAID';
+  Status!: 'DUE' | 'PAID';
 
   @Column({ type: DataType.STRING, allowNull: true })
-  paymentMode?: string;
+  PaymentMode?: string;
 
   @Column({ type: DataType.STRING, allowNull: true })
-  note?: string;
+  Note?: string;
 
   @Column({ type: DataType.STRING, allowNull: true })
-  receiptFileUrl?: string;
+  ReceiptFileUrl?: string;
 }

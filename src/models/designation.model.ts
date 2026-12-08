@@ -13,6 +13,8 @@ import Organization from './organization.model';
 @Table({
     tableName: 'designations',
     timestamps: true,
+    createdAt: 'CreatedAt',
+    updatedAt: 'UpdatedAt',
 })
 export default class Designation extends Model {
     @Column({
@@ -20,34 +22,34 @@ export default class Designation extends Model {
         primaryKey: true,
         autoIncrement: true,
     })
-    id!: number;
+    Id!: number;
 
     @Column({
         type: DataType.STRING(100),
         allowNull: false,
         unique: true,
     })
-    designationName!: string;
+    DesignationName!: string;
 
     @Column({
         type: DataType.STRING(255),
         allowNull: true,
     })
-    description?: string;
+    Description?: string;
 
     @ForeignKey(() => Organization)
     @Column({
         type: DataType.INTEGER,
         allowNull: false,
     })
-    organizationId!: number; // Foreign key to the Organization model
+    OrganizationId!: number; // Foreign key to the Organization model
 
     @BelongsTo(() => Organization)
     organization!: Organization;
 
     @CreatedAt
-    createdAt?: Date;
+    CreatedAt?: Date;
 
     @UpdatedAt
-    updatedAt?: Date;
+    UpdatedAt?: Date;
 }

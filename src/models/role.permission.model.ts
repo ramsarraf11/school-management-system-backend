@@ -14,6 +14,8 @@ import Permission from './permission.model';
 @Table({
     tableName: 'role_permissions',
     timestamps: true,
+    createdAt: 'CreatedAt',
+    updatedAt: 'UpdatedAt',
 })
 export default class RolePermission extends Model {
     @Column({
@@ -21,14 +23,14 @@ export default class RolePermission extends Model {
         primaryKey: true,
         autoIncrement: true,
     })
-    id!: number;
+    Id!: number;
 
     @ForeignKey(() => Role)
     @Column({
         type: DataType.INTEGER,
         allowNull: false,
     })
-    roleId!: number;
+    RoleId!: number;
 
     @BelongsTo(() => Role)
     role!: Role;
@@ -38,14 +40,14 @@ export default class RolePermission extends Model {
         type: DataType.INTEGER,
         allowNull: false,
     })
-    permissionId!: number;
+    PermissionId!: number;
 
     @BelongsTo(() => Permission)
     permission!: Permission;
 
     @CreatedAt
-    createdAt?: Date;
+    CreatedAt?: Date;
 
     @UpdatedAt
-    updatedAt?: Date;
+    UpdatedAt?: Date;
 }

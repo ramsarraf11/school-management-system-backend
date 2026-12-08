@@ -1,14 +1,17 @@
 import Student from '../models/student.model';
+import FeePayment from '../models/fee.payment.model';
+import StudentFee from '../models/student.fee.model';
 import { Op } from 'sequelize';
+import { randomUUID } from 'crypto';
+import { removeLinkedLogin } from '../services/login.provision';
 import { ResponseHandler } from '../utils/response.handler';
+import { toPascalKeys, STUDENT_KEY_OPTIONS } from '../utils/case.util';
 
 interface CreateStudentInput {
-  ecNumber: string;
   admissionNumber: string;
-  udiseNumber?: string;
   aadharNumber?: string;
-  panNumber?: string;
   firstName: string;
+  middleName?: string;
   lastName: string;
   dateOfBirth: Date;
   email: string;
@@ -22,33 +25,41 @@ interface CreateStudentInput {
 }
 
 export const createStudent = async (data: any) => {
-  const createdStudent = await Student.create(data);
-  const fullStudent = await Student.findByPk(createdStudent.id);
+  const payload = toPascalKeys(data, STUDENT_KEY_OPTIONS);
+  // Id is a string PK without a DB default; generate one when the client doesn't provide it
+  payload.Id = payload.Id ?? randomUUID();
+  const createdStudent = await Student.create(payload);
+  const fullStudent = await Student.findByPk(createdStudent.Id);
   return fullStudent;
 };
 
 export const getAllStudents = async (organizationId: number) => {
-  return await Student.findAll({ where: { organizationId } });
+  return await Student.findAll({ where: { OrganizationId: organizationId } });
 };
 
-export const getStudentById = async (id: number, organizationId: number) => {
-  return await Student.findOne({ where: { id, organizationId } });
+export const getStudentById = async (id: string, organizationId: number) => {
+  return await Student.findOne({ where: { Id: id, OrganizationId: organizationId } });
 };
 
-export const updateStudent = async (id: number, data: Partial<CreateStudentInput>, organizationId: number) => {
-  const student = await Student.findOne({ where: { id, organizationId } });
+export const updateStudent = async (id: string, data: any, organizationId: number) => {
+  const student = await Student.findOne({ where: { Id: id, OrganizationId: organizationId } });
   if (!student) {
     throw new Error('Student not found');
   }
-  return await student.update(data);
+  return await student.update(toPascalKeys(data, STUDENT_KEY_OPTIONS));
 };
 
-export const deleteStudent = async (id: number, organizationId: number) => {
-  const student = await Student.findOne({ where: { id, organizationId } });
+export const deleteStudent = async (id: string, organizationId: number) => {
+  const student = await Student.findOne({ where: { Id: id, OrganizationId: organizationId } });
   if (!student) {
     throw new Error('Student not found');
   }
-  return await student.destroy();
+  return await Student.sequelize!.transaction(async (transaction) => {
+    await FeePayment.destroy({ where: { StudentId: id }, transaction });
+    await StudentFee.destroy({ where: { StudentId: id }, transaction });
+    await removeLinkedLogin('StudentId', id, transaction);
+    return await student.destroy({ transaction });
+  });
 };
 
 // export const getAdmissionReport = async (filters: {
@@ -97,7 +108,7 @@ export const getAdmissionReport = async (filters: any) => {
     const orgId = filters.organizationId;
     return await Student.findAll({
       where: {
-        organizationId: orgId
+        OrganizationId: orgId
       }
     })
   } catch (error) {

@@ -1,10 +1,11 @@
 import Shift from '../models/shift.model';
+import { toPascalKeys } from '../utils/case.util';
 
 /**
  * Create a new shift.
  */
 export const createShiftService = async (data: any): Promise<Shift> => {
-  return await Shift.create(data);
+  return await Shift.create(toPascalKeys(data));
 };
 
 /**
@@ -28,7 +29,7 @@ export const updateShiftService = async (id: number, data: any): Promise<Shift |
   const shift = await getShiftByIdService(id);
   if (!shift) return null;
 
-  await shift.update(data);
+  await shift.update(toPascalKeys(data));
   return shift;
 };
 

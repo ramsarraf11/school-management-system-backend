@@ -22,16 +22,17 @@ export const authenticate = async (req: Request, res: Response, next: NextFuncti
       res.status(401).json({ message: "User not found" });
       return;
     }
-
-    if (!user.is_active) {
+    if (!user.IsActive) {
       res.status(403).json({ message: "User is inactive" });
       return;
     }
     const _user = {
-      id: user.id,
-      email: user.email,
-      organizationId: user.organizationId,
-      roleId: user.roleId
+      id: user.Id,
+      email: user.Email,
+      organizationId: user.OrganizationId,
+      roleId: user.RoleId,
+      studentId: user.StudentId,
+      teacherId: user.TeacherId,
     }
 
     req.user = _user;

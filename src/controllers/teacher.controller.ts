@@ -7,16 +7,19 @@ import {
     deleteTeacherService,
 } from '../services/teacher.services';
 import { ResponseHandler } from '../utils/response.handler';
+import { issueTeacherLogin } from '../services/login.provision';
 
 /**
  * Create a new teacher.
  */
 export const createTeacher = async (req: Request, res: Response): Promise<void> => {
     try {
-        const { name, email, mobileNumber, subject, organizationId } = req.body;
+        const { name, email, mobileNumber, subject } = req.body;
+        const organizationId = req.user.organizationId;
 
         const teacher = await createTeacherService({ name, email, mobileNumber, subject, organizationId });
-        ResponseHandler.success(req, res, 'Teacher created successfully', 201, teacher);
+        const credentials = await issueTeacherLogin(teacher);
+        ResponseHandler.success(req, res, 'Teacher created successfully', 201, { ...teacher.toJSON(), credentials });
     } catch (error) {
         console.error('Error creating teacher:', error);
         ResponseHandler.failure(req, res, 'An error occurred while creating the teacher', 500, error instanceof Error ? error : undefined);

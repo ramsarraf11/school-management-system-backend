@@ -6,26 +6,28 @@ import { Logger } from '../utils/logger';
 
 dotenv.config();
 
-const DB_URL = process.env.DATABASE_URL;
+const DB_HOST = process.env.DB_HOST;
+const DB_PORT = Number(process.env.DB_PORT);
+const DB_USER = process.env.DB_USER;
+const DB_PASSWORD = process.env.DB_PASSWORD;
+const DB_NAME = process.env.DB_NAME;
 
-if (!DB_URL) {
-  throw new Error('DATABASE_URL is not defined in the environment variables.');
-}
-
-const sequelize = new Sequelize(DB_URL, {
-  dialect: "postgres",
+const sequelize = new Sequelize({
+  dialect: 'postgres',
+  host: DB_HOST,
+  port: DB_PORT,
+  username: DB_USER,
+  password: DB_PASSWORD,
+  database: DB_NAME,
+  models: [path.resolve(__dirname, '../models')],
   logging: false,
   dialectOptions: {
     ssl: {
       require: true,
-      rejectUnauthorized: false,
+      rejectUnauthorized: false, // important for Neon SSL
     },
-    family: 4, // 👈 ensure IPv4 is used
   },
-  host: "db.pwhnfecxepmnptfqcvhh.supabase.co", // 👈 explicitly set host
-  port: 5432,
 });
-
 
 // Function to run seeders
 const runSeeders = async (): Promise<void> => {
@@ -48,6 +50,9 @@ export const initializeDB = async (): Promise<void> => {
   try {
     await sequelize.authenticate();
     Logger.instance().log('Database connection has been established successfully.');
+
+    // Ensure the default schema exists (a freshly reset Neon DB may not have one)
+    await sequelize.query('CREATE SCHEMA IF NOT EXISTS public');
 
     await sequelize.sync({ alter: true });
     Logger.instance().log('All models were synchronized successfully.');

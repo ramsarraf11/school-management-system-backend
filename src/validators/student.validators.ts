@@ -76,7 +76,7 @@ export const validateCreateStudent = [
 
 // ====== DELETE STUDENT ======
 export const validateDeleteStudent = [
-    param('id').isInt().withMessage('Student ID must be an integer'),
+    param('id').isString().notEmpty().withMessage('Student ID is required'),
     (req: Request, res: Response, next: NextFunction) => {
         const errors = validationResult(req);
         if (!errors.isEmpty()) {

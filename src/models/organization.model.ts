@@ -10,10 +10,16 @@ import {
 import User from './user.model';
 import Department from './department.model';
 import Class from './class.model';
+import Designation from './designation.model';
+import Employee from './employee.model';
+import Student from './student.model';
+import Teacher from './teacher.model';
 
 @Table({
   tableName: 'organizations',
   timestamps: true,
+    createdAt: 'CreatedAt',
+    updatedAt: 'UpdatedAt',
 })
 export default class Organization extends Model {
   @Column({
@@ -21,71 +27,71 @@ export default class Organization extends Model {
     autoIncrement: true,
     primaryKey: true,
   })
-  id!: number;
+  Id!: number;
 
   @Column({
     type: DataType.STRING,
     allowNull: false,
     unique: true,
   })
-  orgName!: string;
+  OrgName!: string;
 
   @Column({
     type: DataType.STRING,
     allowNull: true,
   })
-  ownerName!: string;
+  OwnerName!: string;
 
   @Column(DataType.STRING)
-  address?: string;
+  Address?: string;
 
   @Column(DataType.STRING)
-  phone?: string;
+  Phone?: string;
 
   @Column({
     type: DataType.STRING,
     unique: true,
   })
-  email?: string;
+  Email?: string;
 
   @Column(DataType.STRING)
-  pinCode?: string;
+  PinCode?: string;
 
   @Column(DataType.STRING)
-  panNo?: string;
+  PanNo?: string;
 
   @Column(DataType.STRING)
-  taxNo?: string;
+  TaxNo?: string;
 
   @Column(DataType.DATE)
-  financialYearStart?: Date;
+  FinancialYearStart?: Date;
 
   @Column(DataType.DATE)
-  financialYearEnd?: Date;
+  FinancialYearEnd?: Date;
 
   @Column(DataType.STRING)
-  country?: string;
+  Country?: string;
 
   @Column(DataType.STRING)
-  state?: string;
+  State?: string;
 
   @Column(DataType.STRING)
-  bankName?: string;
+  BankName?: string;
 
   @Column(DataType.STRING)
-  accountNumber?: string;
+  AccountNumber?: string;
 
   @Column(DataType.STRING)
-  branchName?: string;
+  BranchName?: string;
 
   @Column(DataType.STRING)
-  ifscCode?: string;
+  IfscCode?: string;
 
   @Column({
     type: DataType.BOOLEAN,
     defaultValue: false,
   })
-  enableGST!: boolean;
+  EnableGST!: boolean;
 
   @HasMany(() => User)
   users!: User[];
@@ -96,9 +102,21 @@ export default class Organization extends Model {
   @HasMany(() => Class)
   classes!: Class[];
 
+  @HasMany(() => Designation)
+  designations!: Designation[];
+
+  @HasMany(() => Employee)
+  employees!: Employee[];
+
+  @HasMany(() => Student)
+  students!: Student[];
+
+  @HasMany(() => Teacher)
+  teachers!: Teacher[];
+
   @CreatedAt
-  createdAt?: Date;
+  CreatedAt?: Date;
 
   @UpdatedAt
-  updatedAt?: Date;
+  UpdatedAt?: Date;
 }

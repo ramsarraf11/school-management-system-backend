@@ -4,7 +4,9 @@ import Organization from './organization.model';
 
 @Table({
   tableName: 'users',
-  timestamps: true, // adds createdAt and updatedAt
+  timestamps: true,
+    createdAt: 'CreatedAt',
+    updatedAt: 'UpdatedAt', // adds createdAt and updatedAt
 })
 export default class User extends Model {
   @Column({
@@ -12,51 +14,57 @@ export default class User extends Model {
     primaryKey: true,
     autoIncrement: true,
   })
-  id!: number;
+  Id!: number;
 
   @Column({
     type: DataType.STRING(128),
     allowNull: false,
   })
-  name!: string;
+  Name!: string;
 
   @Column({
     type: DataType.STRING(100),
     allowNull: false,
     unique: true,
   })
-  email!: string;
+  Email!: string;
 
   @Column({
     type: DataType.STRING(50),
     allowNull: false,
   })
-  username!: string;
+  Username!: string;
 
   @Column({
     type: DataType.STRING(255),
     allowNull: false,
   })
-  password!: string;
+  Password!: string;
 
   @Default(true)
   @Column({
     type: DataType.BOOLEAN,
   })
-  is_active!: boolean;
+  IsActive!: boolean;
 
   @Column({
     type: DataType.DATE,
     allowNull: true,
   })
-  last_login!: Date | null;
+  LastLogin!: Date | null;
 
   @ForeignKey(() => Role)
   @Column({
     type: DataType.INTEGER,
     allowNull: false,
   })
-  roleId!: number;
+  RoleId!: number;
+
+  @Column({ type: DataType.STRING, allowNull: true })
+  StudentId!: string | null;
+
+  @Column({ type: DataType.INTEGER, allowNull: true })
+  TeacherId!: number | null;
 
   @BelongsTo(() => Role)
   role!: Role;
@@ -66,12 +74,12 @@ export default class User extends Model {
     type: DataType.INTEGER,
     allowNull: true,
   })
-  organizationId!: number;
+  OrganizationId!: number;
 
   @BelongsTo(() => Organization)
   organization!: Organization;
 
-  createdAt?: Date;
-  updatedAt?: Date;
-  deletedAt?: any;
+  CreatedAt?: Date;
+  UpdatedAt?: Date;
+  DeletedAt?: any;
 }

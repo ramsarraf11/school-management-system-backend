@@ -28,7 +28,7 @@ export const createLeave = async (req: Request, res: Response): Promise<void> =>
  */
 export const getAllLeaves = async (req: Request, res: Response): Promise<void> => {
   try {
-    const leaves = await getAllLeavesService(req.body);
+    const leaves = await getAllLeavesService(req.user.organizationId);
     ResponseHandler.success(req, res, 'Leaves retrieved successfully', 200, leaves);
   } catch (error) {
     console.error('Error fetching leaves:', error);
@@ -43,7 +43,7 @@ export const getLeaveById = async (req: Request, res: Response): Promise<void> =
   try {
     const { id } = req.params;
 
-    const leave = await getLeaveByIdService(Number(id), req.body);
+    const leave = await getLeaveByIdService(Number(id), req.user.organizationId);
     if (!leave) {
       ResponseHandler.failure(req, res, 'Leave not found', 404);
       return;
@@ -62,9 +62,9 @@ export const getLeaveById = async (req: Request, res: Response): Promise<void> =
 export const updateLeave = async (req: Request, res: Response): Promise<void> => {
   try {
     const { id } = req.params;
-    const { leaveType, startDate, endDate, reason } = req.body;
+    const { leaveType, startDate, endDate, reason, status } = req.body;
 
-    const updatedLeave = await updateLeaveService(Number(id), { leaveType, startDate, endDate, reason }, null);
+    const updatedLeave = await updateLeaveService(Number(id), { leaveType, startDate, endDate, reason, status }, null);
     ResponseHandler.success(req, res, 'Leave updated successfully', 200, updatedLeave);
   } catch (error) {
     console.error('Error updating leave:', error);

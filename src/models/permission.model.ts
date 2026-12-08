@@ -15,6 +15,8 @@ import RolePermission from './role.permission.model';
 @Table({
     tableName: 'permissions',
     timestamps: true,
+    createdAt: 'CreatedAt',
+    updatedAt: 'UpdatedAt',
 })
 export default class Permission extends Model {
     @Column({
@@ -22,21 +24,21 @@ export default class Permission extends Model {
         primaryKey: true,
         autoIncrement: true,
     })
-    id!: number;
+    Id!: number;
 
     @Column({
         type: DataType.STRING(100),
         allowNull: false,
         unique: true,
     })
-    permissionName!: string; // e.g., CREATE_ORGANIZATION, VIEW_ORGANIZATION
+    PermissionName!: string; // e.g., CREATE_ORGANIZATION, VIEW_ORGANIZATION
 
     @HasMany(() => RolePermission)
     rolePermissions!: RolePermission[];
 
     @CreatedAt
-    createdAt?: Date;
+    CreatedAt?: Date;
 
     @UpdatedAt
-    updatedAt?: Date;
+    UpdatedAt?: Date;
 }

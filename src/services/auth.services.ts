@@ -14,11 +14,19 @@ export const loginService = async (identifier: string, password: string): Promis
     if (!user) {
       throw new Error('Invalid username/email or password');
     }
-    const isPasswordValid = await bcrypt.compare(password, user.password);
+    const isPasswordValid = await bcrypt.compare(password, user.Password);
     if (!isPasswordValid) {
       throw new Error('Invalid password');
     }
-    const token = generateToken({ id: user.id, email: user.email, username: user.username, roleId: user.roleId });
+
+    const token = generateToken({
+      id: user.Id,
+      email: user.Email,
+      username: user.Username,
+      roleId: user.RoleId,
+      studentId: user.StudentId,
+      teacherId: user.TeacherId,
+    });
   
     return token;
   } catch (error) {
