@@ -29,11 +29,10 @@ const sequelize = new Sequelize({
   },
 });
 
-// Function to run seeders
 const runSeeders = async (): Promise<void> => {
   try {
     const seeder = new Umzug({
-      migrations: { glob: 'src/seeders/*.js' },
+      migrations: { glob: path.resolve(__dirname, '../../src/seeders/*.js') },
       context: sequelize.getQueryInterface(),
       storage: new SequelizeStorage({ sequelize, tableName: 'SequelizeSeeders' }),
       logger: console,
@@ -41,8 +40,8 @@ const runSeeders = async (): Promise<void> => {
     await seeder.up();
     Logger.instance().log('Seeders executed successfully.');
   } catch (error) {
-    console.error('Error running seeders:', error);
-    process.exit(1);
+    Logger.instance().log(`Error running seeders: ${error}`);
+    throw error;
   }
 };
 
@@ -60,7 +59,7 @@ export const initializeDB = async (): Promise<void> => {
     await runSeeders();
   } catch (error) {
     Logger.instance().log(`Unable to initialize the database: ${error}`);
-    process.exit(1);
+    throw error;
   }
 };
 
