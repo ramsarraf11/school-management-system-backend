@@ -13,6 +13,26 @@ import teacherRoutes from './teacher.routes';
 import classRoutes from './class.routes';
 import { authenticate } from '../middlewares/auth.middleware';
 import feeRoutes from './fee.routes';
+import { restrictStudents, studentSelfRoutes, teacherSelfRoutes } from './self.routes';
+import {
+    attendanceRoutes,
+    libraryRoutes,
+    transportRoutes,
+    examRoutes,
+    storeRoutes,
+    frontOfficeRoutes,
+    timetableRoutes,
+} from './modules.routes';
+import {
+    academicsRoutes,
+    examSetupRoutes,
+    accountsRoutes,
+    homeworkRoutes,
+    communicateRoutes,
+    frontOfficeExtraRoutes,
+    transportExtraRoutes,
+    storeExtraRoutes,
+} from './extra.routes';
 
 const router = Router();
 
@@ -23,7 +43,10 @@ const router = Router();
  */
 export const initializeRoutes = (app: any): void => {
     app.use(`/auth`, authRoutes);
-    //app.use(authenticate); // Apply authentication middleware globally for all routes
+    app.use(authenticate); // Apply authentication middleware globally for all routes
+    app.use(restrictStudents);
+    app.use(`/students`, studentSelfRoutes);
+    app.use(`/teachers`, teacherSelfRoutes);
     app.use(`/students`, studentRoutes);
     app.use(`/organizations`, organizationRoutes);
     app.use(`/users`, userRoutes);
@@ -36,6 +59,21 @@ export const initializeRoutes = (app: any): void => {
     app.use(`/teachers`, teacherRoutes);
     app.use(`/classes`, classRoutes);
     app.use('/fees', feeRoutes);
+    app.use('/attendance', attendanceRoutes);
+    app.use('/library', libraryRoutes);
+    app.use('/transport', transportRoutes);
+    app.use('/exams', examRoutes);
+    app.use('/store', storeRoutes);
+    app.use('/front-office', frontOfficeRoutes);
+    app.use('/timetable', timetableRoutes);
+    app.use('/academics', academicsRoutes);
+    app.use('/exam-setup', examSetupRoutes);
+    app.use('/accounts', accountsRoutes);
+    app.use('/homework', homeworkRoutes);
+    app.use('/communicate', communicateRoutes);
+    app.use('/front-office', frontOfficeExtraRoutes);
+    app.use('/transport', transportExtraRoutes);
+    app.use('/store', storeExtraRoutes);
 };
 
 export default router;

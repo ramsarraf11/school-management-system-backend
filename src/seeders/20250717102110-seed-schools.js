@@ -6,25 +6,25 @@ module.exports = {
   up: async ({ context }) => {
     const { Organization, User, Role } = context.sequelize.models;
 
-    const schoolAdminRole = await Role.findOne({ where: { roleName: 'School Admin' } });
+    const schoolAdminRole = await Role.findOne({ where: { RoleName: 'School Admin' } });
     if (!schoolAdminRole) throw new Error('School Admin role not found');
 
     const schools = [
-      { school: 'PARVATI PUBLIC SCHOOL', username: 'parvati123' },
-      { school: 'KULVANTI ENGLISH ACADEMY', username: 'kulvantiacademy' },
-      { school: 'B.H.S. PUBLIC SCHOOL', username: 'bhsschool' },
-      { school: 'S. P. INTERNATIONAL SCHOOL', username: 'spinternationalschool' },
-      { school: 'R.R. MISSION COLLAGE', username: 'rrmission' },
-      { school: 'DR. S.S CONVENT', username: 'drssconvent' },
-      { school: 'ADARSH SIKSHA NIKETAN KERAKAT', username: 'adarshkerakat' },
-      { school: 'J.D. CHILDREN SCHOOL', username: 'jdschool' },
-      { school: 'BSS INTERNATIONAL SCHOOL', username: 'bssschool' },
-      { school: 'SKRC VIDDALAY THANAGADDI', username: 'skrcvidyalay' },
-      { school: 'SHRI C.D. PUBLIC SCHOOL', username: 'shricdschool' },
-      { school: 'MAA MALTI HIGH SCHOOL', username: 'maamaltischool' },
-      { school: 'B.V.M. ENGLISH SCHOOL', username: 'bvmenglish' },
-      { school: 'CHANDRAWATI REVIER VALLY INTERNATIONAL SCHOOL', username: 'chandrawatischool' },
-      { school: 'SARJU DEI INTER COLLAGE', username: 'sarjudeicollege' },
+      { school: 'PARVATI PUBLIC SCHOOL', Username: 'parvati123' },
+      { school: 'KULVANTI ENGLISH ACADEMY', Username: 'kulvantiacademy' },
+      { school: 'B.H.S. PUBLIC SCHOOL', Username: 'bhsschool' },
+      { school: 'S. P. INTERNATIONAL SCHOOL', Username: 'spinternationalschool' },
+      { school: 'R.R. MISSION COLLAGE', Username: 'rrmission' },
+      { school: 'DR. S.S CONVENT', Username: 'drssconvent' },
+      { school: 'ADARSH SIKSHA NIKETAN KERAKAT', Username: 'adarshkerakat' },
+      { school: 'J.D. CHILDREN SCHOOL', Username: 'jdschool' },
+      { school: 'BSS INTERNATIONAL SCHOOL', Username: 'bssschool' },
+      { school: 'SKRC VIDDALAY THANAGADDI', Username: 'skrcvidyalay' },
+      { school: 'SHRI C.D. PUBLIC SCHOOL', Username: 'shricdschool' },
+      { school: 'MAA MALTI HIGH SCHOOL', Username: 'maamaltischool' },
+      { school: 'B.V.M. ENGLISH SCHOOL', Username: 'bvmenglish' },
+      { school: 'CHANDRAWATI REVIER VALLY INTERNATIONAL SCHOOL', Username: 'chandrawatischool' },
+      { school: 'SARJU DEI INTER COLLAGE', Username: 'sarjudeicollege' },
     ];
 
     const password = '123456';
@@ -32,33 +32,33 @@ module.exports = {
 
     for (const s of schools) {
       const org = await Organization.create({
-        orgName: s.school,
-        code: s.username.toUpperCase(), // assuming this is a unique code
-        email: `${s.username}@school.in`,
-        phone: '9999999999',
-        address: 'N/A',
+        OrgName: s.school,
+        code: s.Username.toUpperCase(), // assuming this is a unique code
+        Email: `${s.Username}@school.in`,
+        Phone: '9999999999',
+        Address: 'N/A',
         city: 'N/A',
-        state: 'N/A',
+        State: 'N/A',
         pincode: '000000',
-        country: 'India',
-        is_active: true,
-        createdAt: new Date(),
-        updatedAt: new Date(),
+        Country: 'India',
+        IsActive: true,
+        CreatedAt: new Date(),
+        UpdatedAt: new Date(),
       });
 
       await User.create({
-        name: `${s.school} Admin`,
-        username: s.username,
-        email: `${s.username}@school.in`,
-        password: password,
-        is_active: true,
-        roleId: schoolAdminRole.id,
-        organizationId: org.id,
-        createdAt: new Date(),
-        updatedAt: new Date(),
+        Name: `${s.school} Admin`,
+        Username: s.Username,
+        Email: `${s.Username}@school.in`,
+        Password: password,
+        IsActive: true,
+        RoleId: schoolAdminRole.Id,
+        OrganizationId: org.Id,
+        CreatedAt: new Date(),
+        UpdatedAt: new Date(),
       });
 
-      console.log(`✅ Seeded ${s.school} with username "${s.username}"`);
+      console.log(`✅ Seeded ${s.school} with username "${s.Username}"`);
     }
   },
 
@@ -84,7 +84,7 @@ module.exports = {
     ];
 
     await User.destroy({
-      where: { username: usernames },
+      where: { Username: usernames },
     });
 
     await Organization.destroy({

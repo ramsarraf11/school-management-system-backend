@@ -13,6 +13,8 @@ import {
   @Table({
     tableName: 'leaves',
     timestamps: true,
+    createdAt: 'CreatedAt',
+    updatedAt: 'UpdatedAt',
   })
   export default class Leave extends Model {
     @Column({
@@ -20,45 +22,52 @@ import {
       primaryKey: true,
       autoIncrement: true,
     })
-    id!: number;
+    Id!: number;
   
     @Column({
       type: DataType.STRING(50),
       allowNull: false,
     })
-    leaveType!: string; // e.g., Sick Leave, Casual Leave, etc.
+    LeaveType!: string; // e.g., Sick Leave, Casual Leave, etc.
   
     @Column({
       type: DataType.DATE,
       allowNull: false,
     })
-    startDate!: Date;
+    StartDate!: Date;
   
     @Column({
       type: DataType.DATE,
       allowNull: false,
     })
-    endDate!: Date;
+    EndDate!: Date;
   
     @Column({
       type: DataType.STRING(255),
       allowNull: true,
     })
-    reason?: string;
+    Reason?: string;
   
     @ForeignKey(() => Employee)
     @Column({
       type: DataType.INTEGER,
       allowNull: false,
     })
-    employeeId!: number;
+    EmployeeId!: number;
+
+    @Column({
+      type: DataType.STRING(20),
+      allowNull: false,
+      defaultValue: 'Pending',
+    })
+    Status!: string; // Pending | Approved | Rejected
   
     @BelongsTo(() => Employee)
     employee!: Employee;
   
     @CreatedAt
-    createdAt?: Date;
+    CreatedAt?: Date;
   
     @UpdatedAt
-    updatedAt?: Date;
+    UpdatedAt?: Date;
   }

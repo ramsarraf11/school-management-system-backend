@@ -10,8 +10,8 @@ module.exports = {
     }
 
     // Fetch role IDs
-    const adminRole = await Role.findOne({ where: { roleName: 'School Admin' } });
-    const userRole = await Role.findOne({ where: { roleName: 'User' } });
+    const adminRole = await Role.findOne({ where: { RoleName: 'School Admin' } });
+    const userRole = await Role.findOne({ where: { RoleName: 'User' } });
 
     // Log a warning if roles are not found, but continue
     if (!adminRole) {
@@ -31,14 +31,14 @@ module.exports = {
       console.log(`Admin Password: ${adminPassword}`); // Log the plain password
 
       usersToCreate.push({
-        name: 'John Doe',
-        email: 'john.doe@example.com',
-        password: hashedAdminPassword,
-        is_active: true,
-        roleId: adminRole.id,
-        username: 'johndoe', // Optional: Add username if needed
-        createdAt: new Date(),
-        updatedAt: new Date(),
+        Name: 'John Doe',
+        Email: 'john.doe@example.com',
+        Password: hashedAdminPassword,
+        IsActive: true,
+        RoleId: adminRole.Id,
+        Username: 'johndoe', // Optional: Add username if needed
+        CreatedAt: new Date(),
+        UpdatedAt: new Date(),
       });
     }
 
@@ -49,14 +49,14 @@ module.exports = {
       console.log(`User Password: ${userPassword}`); // Log the plain password
 
       usersToCreate.push({
-        name: 'Jane Smith',
-        email: 'jane.smith@example.com',
-        password: hashedUserPassword,
-        is_active: true,
-        roleId: userRole.id, // Assign User role
-        username: 'janesmith', // Optional: Add username if needed
-        createdAt: new Date(),
-        updatedAt: new Date(),
+        Name: 'Jane Smith',
+        Email: 'jane.smith@example.com',
+        Password: hashedUserPassword,
+        IsActive: true,
+        RoleId: userRole.Id, // Assign User role
+        Username: 'janesmith', // Optional: Add username if needed
+        CreatedAt: new Date(),
+        UpdatedAt: new Date(),
       });
     }
 

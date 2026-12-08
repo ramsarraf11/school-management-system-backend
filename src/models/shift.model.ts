@@ -12,6 +12,8 @@ import {
   @Table({
     tableName: 'shifts',
     timestamps: true,
+    createdAt: 'CreatedAt',
+    updatedAt: 'UpdatedAt',
   })
   export default class Shift extends Model {
     @Column({
@@ -19,39 +21,39 @@ import {
       primaryKey: true,
       autoIncrement: true,
     })
-    id!: number;
+    Id!: number;
   
     @Column({
       type: DataType.STRING(100),
       allowNull: false,
       unique: true,
     })
-    shiftName!: string; // e.g., Morning Shift, Night Shift, etc.
+    ShiftName!: string; // e.g., Morning Shift, Night Shift, etc.
   
     @Column({
       type: DataType.TIME,
       allowNull: false,
     })
-    startTime!: string; // e.g., "09:00:00"
+    StartTime!: string; // e.g., "09:00:00"
   
     @Column({
       type: DataType.TIME,
       allowNull: false,
     })
-    endTime!: string; // e.g., "17:00:00"
+    EndTime!: string; // e.g., "17:00:00"
   
     @Column({
       type: DataType.STRING(255),
       allowNull: true,
     })
-    description?: string;
+    Description?: string;
   
     @HasMany(() => Employee)
     employees!: Employee[];
   
     @CreatedAt
-    createdAt?: Date;
+    CreatedAt?: Date;
   
     @UpdatedAt
-    updatedAt?: Date;
+    UpdatedAt?: Date;
   }

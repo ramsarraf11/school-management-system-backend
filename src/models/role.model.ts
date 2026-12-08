@@ -13,6 +13,8 @@ import RolePermission from './role.permission.model';
 @Table({
   tableName: 'roles',
   timestamps: true,
+    createdAt: 'CreatedAt',
+    updatedAt: 'UpdatedAt',
 })
 export default class Role extends Model {
   @Column({
@@ -20,20 +22,20 @@ export default class Role extends Model {
     primaryKey: true,
     autoIncrement: true,
   })
-  id!: number;
+  Id!: number;
 
   @Column({
     type: DataType.STRING(50),
     allowNull: false,
     unique: true,
   })
-  roleName!: string;
+  RoleName!: string;
 
   @Column({
     type: DataType.STRING(255),
     allowNull: true,
   })
-  description!: string;
+  Description!: string;
 
   // ✅ One role can have many users
   @HasMany(() => User)
@@ -42,7 +44,7 @@ export default class Role extends Model {
   @HasMany(() => RolePermission)
   rolePermissions!: RolePermission[];
 
-  createdAt?: Date;
-  updatedAt?: Date;
-  deletedAt?: Date;
+  CreatedAt?: Date;
+  UpdatedAt?: Date;
+  DeletedAt?: Date;
 }

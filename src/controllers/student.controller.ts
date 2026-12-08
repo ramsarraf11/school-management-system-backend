@@ -11,6 +11,7 @@ import { ResponseHandler } from '../utils/response.handler';
 import Student from '../models/student.model';
 import Organization from '../models/organization.model';
 import User from '../models/user.model';
+import { issueStudentLogin } from '../services/login.provision';
 
 /**
  * Create a new student.
@@ -27,10 +28,10 @@ export const createStudent = async (req: Request, res: Response): Promise<void> 
     const { classId, ...studentData } = req.body;
     const student = { ...studentData, profilePhotoUrl, userId, classId };
     const data = await createStudentService(student);
-    ResponseHandler.success(req, res, 'Student onboarded successfully', 201, data);
+    const credentials = await issueStudentLogin(data as any, { username: studentData.loginUsername });
+    ResponseHandler.success(req, res, 'Student onboarded successfully', 201, { ...(data as any).toJSON(), credentials });
   } catch (error) {
     console.error('Error creating student:', error);
-    // req.flash('error', 'Failed Student onboarded');
     ResponseHandler.failure(req, res, 'An error occurred while creating the student', 500, error instanceof Error ? error : undefined);
   }
 };
@@ -58,7 +59,7 @@ export const getStudentById = async (req: Request, res: Response): Promise<void>
     const id = req.params.id;
     const organizationId = req.user.organizationId; // Extract organizationId from the authenticated user
 
-    const student = await getStudentByIdService(Number(id), organizationId);
+    const student = await getStudentByIdService(id, organizationId);
     if (!student) {
       ResponseHandler.failure(req, res, 'Student not found', 404);
       return;
@@ -108,7 +109,7 @@ export const deleteStudent = async (req: Request, res: Response): Promise<void> 
     const { id } = req.params;
     const organizationId = req.user.organizationId; // Extract organizationId from the authenticated user
 
-    await deleteStudentService(Number(id), organizationId);
+    await deleteStudentService(id, organizationId);
     ResponseHandler.success(req, res, 'Student deleted successfully', 200);
   } catch (error) {
     console.error('Error deleting student:', error);

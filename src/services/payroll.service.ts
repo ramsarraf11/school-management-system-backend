@@ -19,10 +19,10 @@ export const payPayroll = async (
   }
 ) => {
   return await PayrollRepo.updatePayrollPayment(id, {
-    status: 'PAID',
-    paymentMode: paymentData.paymentMode,
-    note: paymentData.note,
-    receiptFileUrl: paymentData.receiptFileUrl,
+    Status: 'PAID',
+    PaymentMode: paymentData.paymentMode,
+    Note: paymentData.note,
+    ReceiptFileUrl: paymentData.receiptFileUrl,
   });
 };
 
@@ -55,8 +55,8 @@ export const deletePayroll = async (id: number) => {
 };
 
 export const getPayrollsByFiltersService = async (filters: {
-  role?: string;
-  year?: number;
+  organizationId?: number;
+  roleId?: number;
   month?: string;
 }) => {
   return await PayrollRepo.getPayrollsByFilters(filters);

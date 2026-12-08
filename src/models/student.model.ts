@@ -5,148 +5,161 @@ import {
   DataType,
   ForeignKey,
   BelongsTo,
+  HasMany,
+  DefaultScope,
 } from "sequelize-typescript";
 import Organization from "./organization.model";
 import Class from "./class.model";
+import FeePayment from "./fee.payment.model";
+import StudentFee from "./student.fee.model";
 
+@DefaultScope(() => ({ attributes: { exclude: ['LoginPassword'] } }))
 @Table({
   tableName: "students",
   timestamps: true,
+  createdAt: 'CreatedAt',
+  updatedAt: 'UpdatedAt',
 })
 export default class Student extends Model {
-  @Column({ type: DataType.STRING })
-  ecNumber: string;
+  @Column({ type: DataType.STRING, primaryKey: true, allowNull: false })
+  Id!: string;
 
   @Column({ type: DataType.STRING, unique: true })
-  admissionNumber: string;
+  AdmissionNumber: string;
 
   @Column({ type: DataType.STRING })
-  udiseNumber: string;
+  AadharNumber: string;
 
   @Column({ type: DataType.STRING })
-  aadharNumber: string;
+  FirstName: string;
 
   @Column({ type: DataType.STRING })
-  panNumber: string;
+  MiddleName: string;
 
   @Column({ type: DataType.STRING })
-  firstName: string;
-
-  @Column({ type: DataType.STRING })
-  lastName: string;
+  LastName: string;
 
   @Column({ type: DataType.DATEONLY })
-  dateOfBirth: Date;
+  DateOfBirth: Date;
 
   @Column({ type: DataType.STRING })
-  email: string;
+  Email: string;
 
   @Column({ type: DataType.STRING })
-  mobileNumber: string;
+  MobileNumber: string;
 
   @Column({ type: DataType.STRING })
-  class: string;
+  Class: string;
 
   // new relation with Class model
   @ForeignKey(() => Class)
-  @Column({ type: DataType.INTEGER })
-  classId: number;
+  @Column({ type: DataType.INTEGER, allowNull: true })
+  ClassId: number | null;
 
   @BelongsTo(() => Class)
   classModel: Class;
 
   @Column({ type: DataType.STRING, allowNull: true })
-  section?: string;
+  Section?: string;
 
   // snapshot of class fee at admission time
   @Column({ type: DataType.FLOAT })
-  classFee: number;
+  ClassFee: number;
 
   @Column({ type: DataType.STRING, unique: true })
-  rollNumber: string;
+  RollNumber: string;
 
   @Column({ type: DataType.STRING })
-  gender: string;
+  Gender: string;
 
   @Column({ type: DataType.STRING })
-  religion: string;
+  Religion: string;
 
   @Column({ type: DataType.STRING })
-  bloodGroup: string;
+  BloodGroup: string;
 
   @Column({ type: DataType.DATEONLY })
-  admissionDate: Date;
+  AdmissionDate: Date;
 
   @Column({ type: DataType.STRING })
-  addressLastAttendedSchool: string;
+  AddressLastAttendedSchool: string;
 
   @Column({ type: DataType.STRING })
-  nameLastAttendedSchool: string;
+  NameLastAttendedSchool: string;
 
   @Column({ type: DataType.STRING })
-  classLastAttended: string;
+  ClassLastAttended: string;
 
   @Column({ type: DataType.STRING })
-  lastSchoolAffiliated: string;
+  LastSchoolAffiliated: string;
 
   @Column({ type: DataType.STRING })
-  transferCertificateNo: string;
+  TransferCertificateNo: string;
 
   @Column({ type: DataType.DATEONLY })
-  transferCertificateIssueDate: Date;
+  TransferCertificateIssueDate: Date;
 
   @Column({ type: DataType.STRING })
-  height: string;
+  Height: string;
 
   @Column({ type: DataType.STRING })
-  weight: string;
+  Weight: string;
 
   @Column({ type: DataType.BOOLEAN })
-  isSingleGirlChild: boolean;
+  IsSingleGirlChild: boolean;
 
   @Column({ type: DataType.BOOLEAN })
-  isDivyang: boolean;
+  IsDivyang: boolean;
 
   @Column({ type: DataType.BOOLEAN })
-  belongsToEWS: boolean;
+  BelongsToEWS: boolean;
 
   @Column({ type: DataType.STRING })
-  guardianName: string;
+  ParentName: string;
 
   @Column({ type: DataType.STRING })
-  guardianPhone: string;
+  ParentPhone: string;
 
   @Column({ type: DataType.STRING })
-  guardianEmail: string;
+  ParentEmail: string;
 
   @Column({ type: DataType.STRING })
-  guardianOccupation: string;
+  ParentOccupation: string;
 
   @Column({ type: DataType.STRING })
-  guardianEducation: string;
+  ParentEducation: string;
 
   @Column({ type: DataType.STRING })
-  annualIncome: string;
+  AnnualIncome: string;
 
   @Column({ type: DataType.STRING })
-  address: string;
+  Address: string;
 
   @Column({ type: DataType.STRING })
-  loginUsername: string;
+  LoginUsername: string;
 
   @Column({ type: DataType.STRING })
-  loginPassword: string;
+  LoginPassword: string;
 
   @Column({ type: DataType.STRING })
-  profilePhotoUrl: string;
+  ProfilePhotoUrl: string;
 
   @Column({ type: DataType.STRING })
-  signatureUrl: string;
+  SignatureUrl: string;
 
   @Column({ type: DataType.STRING })
-  uploadFilesUrl: string;
+  UploadFilesUrl: string;
 
   @ForeignKey(() => Organization)
   @Column({ type: DataType.INTEGER })
-  organizationId: number;
+  OrganizationId: number;
+
+  @BelongsTo(() => Organization)
+  organization: Organization;
+
+  @HasMany(() => FeePayment)
+  feePayments: FeePayment[];
+
+  @HasMany(() => StudentFee)
+  fees: StudentFee[];
 }

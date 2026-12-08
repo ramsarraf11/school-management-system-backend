@@ -8,14 +8,15 @@ module.exports = {
     }
 
     await Role.bulkCreate([
-      { roleName: 'System Admin', description: 'Manages the entire Ecosystem', createdAt: new Date(), updatedAt: new Date() },
-      { roleName: 'School Admin', description: 'Manages the entire school system', createdAt: new Date(), updatedAt: new Date() },
-      { roleName: 'Teacher', description: 'Manages classes and students', createdAt: new Date(), updatedAt: new Date() },
-      { roleName: 'Student', description: 'Represents a student enrolled in the school', createdAt: new Date(), updatedAt: new Date() },
-      { roleName: 'Accounts', description: 'Handles school finances and fees', createdAt: new Date(), updatedAt: new Date() },
-      { roleName: 'Transport', description: 'Manages school transportation', createdAt: new Date(), updatedAt: new Date() },
-      { roleName: 'Librarian', description: 'Manages the school library', createdAt: new Date(), updatedAt: new Date() },
-      { roleName: 'System Developer', description: 'Responsible for system development and maintenance', createdAt: new Date(), updatedAt: new Date() },
+      { RoleName: 'System Admin', Description: 'Manages the entire Ecosystem', CreatedAt: new Date(), UpdatedAt: new Date() },
+      { RoleName: 'School Admin', Description: 'Manages the entire school system', CreatedAt: new Date(), UpdatedAt: new Date() },
+      { RoleName: 'Teacher', Description: 'Manages classes and students', CreatedAt: new Date(), UpdatedAt: new Date() },
+      { RoleName: 'Student', Description: 'Represents a student enrolled in the school', CreatedAt: new Date(), UpdatedAt: new Date() },
+      { RoleName: 'Accounts', Description: 'Handles school finances and fees', CreatedAt: new Date(), UpdatedAt: new Date() },
+      { RoleName: 'Transport', Description: 'Manages school transportation', CreatedAt: new Date(), UpdatedAt: new Date() },
+      { RoleName: 'Librarian', Description: 'Manages the school library', CreatedAt: new Date(), UpdatedAt: new Date() },
+      { RoleName: 'Employee', Description: 'They are school employees', CreatedAt: new Date(), UpdatedAt: new Date() },
+      { RoleName: 'System Developer', Description: 'Responsible for system development and maintenance', CreatedAt: new Date(), UpdatedAt: new Date() },
     ]);
   },
 

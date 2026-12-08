@@ -3,6 +3,7 @@ import { registerUserService } from '../services/user.services'
 import { handleFailure, handleSuccess } from '../utils/response.util';
 import { error } from 'node:console';
 
+// Controller for handling user registration
 export const registerUser = async (req: Request, res: Response): Promise<void> => {
   try {
     const { name, email, password, roleId, username } = req.body;

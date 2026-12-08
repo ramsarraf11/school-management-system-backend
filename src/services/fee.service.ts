@@ -4,7 +4,9 @@ import {
   assignFeeRepo,
   checkFeeAssignedRepo,
   collectFeeRepo,
-  getStudentWithFeesAndPaymentsRepo
+  getStudentWithFeesAndPaymentsRepo,
+  getAllPaymentsRepo,
+  getAllAssignmentsRepo
 } from '../repositories/fee.repository';
 
 export const createFeeTypeService = async (data: any) => {
@@ -30,6 +32,14 @@ export const collectFeeService = async (data: any) => {
   return await collectFeeRepo(data);
 };
 
-export const getStudentFeeReportService = async (studentId: number) => {
+export const getStudentFeeReportService = async (studentId: string) => {
   return await getStudentWithFeesAndPaymentsRepo(studentId);
+};
+
+export const getAllPaymentsService = async (organizationId: number) => {
+  return await getAllPaymentsRepo(organizationId);
+};
+
+export const getAllAssignmentsService = async (organizationId: number) => {
+  return await getAllAssignmentsRepo(organizationId);
 };

@@ -120,11 +120,11 @@ export const deletePayroll = async (req: Request, res: Response): Promise<void> 
 
 export const getPayrollsByFilters = async (req: Request, res: Response): Promise<void> => {
   try {
-    const { role, year, month } = req.query;
+    const { roleId, month } = req.query;
 
     const payrolls = await PayrollService.getPayrollsByFiltersService({
-      role: role as string,
-      year: year ? Number(year) : undefined,
+      organizationId: req.user.organizationId,
+      roleId: roleId ? Number(roleId) : undefined,
       month: month as string,
     });
 

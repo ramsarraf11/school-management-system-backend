@@ -57,27 +57,27 @@ module.exports = {
     };
 
     for (const [roleName, permissionNames] of Object.entries(rolePermissionMappings)) {
-      const role = await Role.findOne({ where: { roleName } });
+      const role = await Role.findOne({ where: { RoleName: roleName } });
       if (!role) {
         console.warn(`Role "${roleName}" not found. Skipping.`);
         continue;
       }
 
       for (const permissionName of permissionNames) {
-        const permission = await Permission.findOne({ where: { permissionName } });
+        const permission = await Permission.findOne({ where: { PermissionName: permissionName } });
         if (!permission) {
           console.warn(`Permission "${permissionName}" not found. Skipping.`);
           continue;
         }
 
         const exists = await RolePermission.findOne({
-          where: { roleId: role.id, permissionId: permission.id },
+          where: { RoleId: role.Id, PermissionId: permission.Id },
         });
 
         if (!exists) {
           await RolePermission.create({
-            roleId: role.id,
-            permissionId: permission.id,
+            RoleId: role.Id,
+            PermissionId: permission.Id,
           });
           console.log(`Added ${permissionName} to ${roleName}`);
         }

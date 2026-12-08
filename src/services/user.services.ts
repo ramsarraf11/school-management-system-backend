@@ -12,7 +12,7 @@ interface RegisterUserInput {
 
 export const registerUserService = async ({ name, email, password, roleId, username }: RegisterUserInput) => {
   // Check if the role exists
-  const role = await Role.findOne({ where: { id: roleId } });
+  const role = await Role.findOne({ where: { Id: roleId } });
   if (!role) {
     throw new Error('Invalid roleId. Role does not exist.');
   }

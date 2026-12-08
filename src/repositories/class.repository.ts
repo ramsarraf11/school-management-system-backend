@@ -1,25 +1,26 @@
 import Class from '../models/class.model';
 import Student from '../models/student.model';
+import { toPascalKeys } from '../utils/case.util';
 
 /**
  * Create a new class
  */
 export const createClass = async (data: any) => {
-  return await Class.create(data);
+  return await Class.create(toPascalKeys(data, { ignore: ['userId'] }));
 };
 
 /**
  * Get all classes for an organization
  */
 export const getClasses = async (organizationId: number) => {
-  return await Class.findAll({ where: { organizationId } });
+  return await Class.findAll({ where: { OrganizationId: organizationId } });
 };
 
 /**
  * Get class by ID and organization
  */
 export const getClassById = async (id: number) => {
-  return await Class.findOne({ where: { id } });
+  return await Class.findOne({   where: { Id: id } });
 };
 
 /**
@@ -29,7 +30,7 @@ export const updateClass = async (id: number, data: any) => {
   const classItem = await getClassById(id);
   if (!classItem) return null;
 
-  await classItem.update(data);
+  await classItem.update(toPascalKeys(data));
   return classItem;
 };
 
@@ -41,7 +42,7 @@ export const deleteClass = async (id: number) => {
   if (!classItem) return false;
 
   // First delete students belonging to this class
-  await Student.destroy({ where: { classId: id } });
+  await Student.destroy({ where: { ClassId: id } });
 
   await classItem.destroy();
   return true;

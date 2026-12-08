@@ -11,14 +11,13 @@ import { ApiError } from '../utils/api.error';
 export const createClassService = async (data: any) => {
   const id = data.userId;
   // fetch organizationId from user
-  const user = await User.findOne({ where: { id } });
-
+  const user = await User.findOne({ where: { Id: id } });
   if (!user) {
     throw new ApiError(404, 'User not found');
   }
 
   // attach organizationId to data
-  data.organizationId = user.organizationId;
+  data.organizationId = user.OrganizationId;
   return await createClass(data);
 };
 
