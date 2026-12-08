@@ -3,10 +3,7 @@
   "buildCommand": "npm run build",
   "functions": {
     "api/index.js": {
-      "includeFiles": [
-        "dist/**",
-        "src/seeders/**"
-      ]
+      "includeFiles": "{dist/**,src/seeders/**}"
     }
   },
   "rewrites": [
