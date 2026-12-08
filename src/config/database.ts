@@ -32,7 +32,7 @@ const sequelize = new Sequelize({
 const runSeeders = async (): Promise<void> => {
   try {
     const seeder = new Umzug({
-      migrations: { glob: path.resolve(__dirname, '../../src/seeders/*.js') },
+      migrations: { glob: path.resolve(__dirname, '../seeders/*.js') },
       context: sequelize.getQueryInterface(),
       storage: new SequelizeStorage({ sequelize, tableName: 'SequelizeSeeders' }),
       logger: console,
