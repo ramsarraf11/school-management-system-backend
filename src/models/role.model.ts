@@ -1,10 +1,20 @@
-import { Table, Model, Column, DataType } from 'sequelize-typescript';
+import {
+  Table,
+  Model,
+  Column,
+  DataType,
+  HasMany,
+  CreatedAt,
+  UpdatedAt,
+} from 'sequelize-typescript';
 import User from './user.model';
-import { HasMany } from 'sequelize-typescript';
+import RolePermission from './role.permission.model';
 
 @Table({
   tableName: 'roles',
   timestamps: true,
+    createdAt: 'CreatedAt',
+    updatedAt: 'UpdatedAt',
 })
 export default class Role extends Model {
   @Column({
@@ -12,25 +22,29 @@ export default class Role extends Model {
     primaryKey: true,
     autoIncrement: true,
   })
-  id!: number;
+  Id!: number;
 
   @Column({
     type: DataType.STRING(50),
     allowNull: false,
     unique: true,
   })
-  roleName!: string;
+  RoleName!: string;
 
   @Column({
     type: DataType.STRING(255),
     allowNull: true,
   })
-  description!: string | null;
+  Description!: string;
 
+  // ✅ One role can have many users
   @HasMany(() => User)
   users!: User[];
 
-  createdAt?: Date;
-  updatedAt?: Date;
-  deletedAt?: Date;
+  @HasMany(() => RolePermission)
+  rolePermissions!: RolePermission[];
+
+  CreatedAt?: Date;
+  UpdatedAt?: Date;
+  DeletedAt?: Date;
 }

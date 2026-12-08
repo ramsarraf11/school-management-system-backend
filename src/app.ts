@@ -1,16 +1,30 @@
 import express from 'express';
 import cors from 'cors';
-import helmet from 'helmet';
-import morgan from 'morgan';
-// import router from './routes/router';
 
-export const app = express();
+import { globalErrorHandler } from './middlewares/error.middleware';
+import { initializeRoutes } from './routes/indexRoutes';
 
-app.use(helmet());
-app.use(cors());
-app.use(morgan('dev'));
+const app = express();
+
+app.use(cors({
+  origin: '*',
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+}));
+
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
-// // Main router
-// app.use('/api/v1', router);
+app.get('/health', (_req, res) => {
+  res.status(200).json({ status: 'OK', message: 'Server is healthy' });
+});
 
+app.get('/', (_req, res) => {
+  res.status(200).json({ status: 'OK', message: 'API is running' });
+});
+
+initializeRoutes(app);
+
+app.use(globalErrorHandler);
+
+export { app };

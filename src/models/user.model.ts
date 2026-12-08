@@ -1,9 +1,12 @@
-import { Table, Model, Column, DataType, Default } from 'sequelize-typescript';
+import { Table, Model, Column, DataType, Default, ForeignKey, BelongsTo } from 'sequelize-typescript';
 import Role from './role.model';
-import { ForeignKey, BelongsTo } from 'sequelize-typescript';
+import Organization from './organization.model';
+
 @Table({
   tableName: 'users',
-  timestamps: true, // adds createdAt and updatedAt
+  timestamps: true,
+    createdAt: 'CreatedAt',
+    updatedAt: 'UpdatedAt', // adds createdAt and updatedAt
 })
 export default class User extends Model {
   @Column({
@@ -11,50 +14,72 @@ export default class User extends Model {
     primaryKey: true,
     autoIncrement: true,
   })
-  id!: number;
+  Id!: number;
 
   @Column({
-    type: DataType.STRING(50),
+    type: DataType.STRING(128),
     allowNull: false,
   })
-  name!: string;
+  Name!: string;
 
   @Column({
     type: DataType.STRING(100),
     allowNull: false,
     unique: true,
   })
-  email!: string;
+  Email!: string;
+
+  @Column({
+    type: DataType.STRING(50),
+    allowNull: false,
+  })
+  Username!: string;
 
   @Column({
     type: DataType.STRING(255),
     allowNull: false,
   })
-  password!: string;
+  Password!: string;
 
   @Default(true)
   @Column({
     type: DataType.BOOLEAN,
   })
-  is_active!: boolean;
+  IsActive!: boolean;
 
   @Column({
     type: DataType.DATE,
     allowNull: true,
   })
-  last_login!: Date | null;
+  LastLogin!: Date | null;
 
   @ForeignKey(() => Role)
   @Column({
     type: DataType.INTEGER,
     allowNull: false,
   })
-  roleId!: number;
+  RoleId!: number;
+
+  @Column({ type: DataType.STRING, allowNull: true })
+  StudentId!: string | null;
+
+  @Column({ type: DataType.INTEGER, allowNull: true })
+  TeacherId!: number | null;
 
   @BelongsTo(() => Role)
   role!: Role;
 
-  createdAt?: Date;
-  updatedAt?: Date;
-  deletedAt?: any;
+  @ForeignKey(() => Organization)
+  @Column({
+    type: DataType.INTEGER,
+    allowNull: true,
+  })
+  OrganizationId!: number;
+
+  @BelongsTo(() => Organization)
+  organization!: Organization;
+
+  CreatedAt?: Date;
+  UpdatedAt?: Date;
+  DeletedAt?: any;
 }
